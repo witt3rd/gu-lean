@@ -52,5 +52,8 @@ Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unit
 - [`GUCore/ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean)
 - [`GUCore/Spin77Branching.lean`](../GUCore/Spin77Branching.lean)
 - [`GUCore/ShiabAudit.lean`](../GUCore/ShiabAudit.lean)
+- E. Weinstein, [*Geometric Unity: 2013 Oxford Lecture*](https://geometricunity.org/2013-oxford-lecture/) (May 23, 2013).
 - E. Weinstein, *Geometric Unity: Author's Working Draft* (April 1, 2021).
+- [*A Portal Special Presentation — Geometric Unity: A First Look*](https://theportal.wiki/wiki/A_Portal_Special_Presentation-_Geometric_Unity:_A_First_Look) (The Portal Wiki).
 - T. Nguyen & T. Polya, *A Response to Geometric Unity* (2021).
+- [*GU Variational Obstruction*](https://pdfhost.io/v/k2fD5U757m_GU_variational_obstruction) (variational obstruction note).

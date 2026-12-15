@@ -1,6 +1,6 @@
 # gu-lean
 
-Pre-committed, machine-checked **Lean 4.36.0** audit of **Geometric Unity** (Weinstein, 2013 Oxford lecture & April 2021 draft).
+Pre-committed, machine-checked **Lean 4.36.0** audit of **Geometric Unity** (Weinstein, [2013 Oxford lecture](https://geometricunity.org/2013-oxford-lecture/) & April 2021 draft).
 
 `GUCore` is zero-Mathlib Core Lean 4.36.0 (`0 sorry`, `0 custom axioms`, dual-kernel verified with `nl-fast`).
 
