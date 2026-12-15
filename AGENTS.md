@@ -25,6 +25,7 @@ ssh mcfeely 'cd ~/src/witt3rd/gu-lean && eval "$(mise env -s bash)" && lake env 
 - `GUCore.lean`, `GUCore/` — zero-Mathlib Lean 4.36.0 library:
   - `GUCore/ObserverseSignature.lean` — Observerse $Y^{14} = \mathrm{Met}(X^4)$ dimension, DeWitt metric fiber signature $(6, 4)$ & total signature $(7, 7)$ / $(9, 5)$, non-compact Killing-form ghost obstruction for $\mathrm{Spin}(6, 4)$ / $\mathrm{Spin}(7, 7)$.
   - `GUCore/Spin77Branching.lean` — $\mathrm{Spin}(14)$ / $\mathrm{Spin}(7, 7)$ Weyl spinor dimension ($64$), $\mathrm{Spin}(10) \times \mathrm{Spin}(4)$ branching ($16_L \oplus \overline{16}_R$ + impostor sector), and exact anomaly/chirality accounting.
+  - `GUCore/ShiabAudit.lean` — Audit A3: Lemma 7.2 augmented-torsion equivariance (positive), $Y^{14}$ exterior degree/dimension mismatch ($14 - 2 \neq 13$), Nguyen–Polya commutator/anticommutator complexification obstruction, and variational self-adjointness obstruction.
 - `docs/GU_STATUS.md` — single public scoreboard (Proved, Falsified / Obstructed, Conditional, Open Level-2 obligations).
 - `docs/PARAMETER_LEDGER.md` — inputs vs. genuine predictions ledger.
 - `docs/METHODOLOGY.md` — pre-committed falsification & epistemic-label protocol.

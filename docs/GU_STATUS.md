@@ -1,6 +1,6 @@
 # Geometric Unity Scoreboard
 
-Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unity** (Weinstein, 2013 Oxford lecture; April 1, 2021 draft). Summarizes [`ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean) and [`Spin77Branching.lean`](../GUCore/Spin77Branching.lean).
+Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unity** (Weinstein, 2013 Oxford lecture; April 1, 2021 draft). Summarizes [`ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean), [`Spin77Branching.lean`](../GUCore/Spin77Branching.lean), and [`ShiabAudit.lean`](../GUCore/ShiabAudit.lean).
 
 **Last updated:** 2026-12-15. Initial Level-1 algebraic & signature audit (`GUCore`).
 
@@ -30,13 +30,20 @@ Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unit
   matching $16 \cdot 2 + 16 \cdot 2 = 64$.
 - **Single-generation + mirror accounting (**Proved**, **Obstructed**):** `single_weyl_64_gives_one_gen_plus_mirror` — a single $S^+(Y^{14})$ contains **1** Standard Model generation ($16_L$, 32 real / 16 Weyl components) plus **1** opposite-chirality mirror ("impostor") generation ($\overline{16}_R$), **not 3** Standard Model generations ($3 \times 16 = 48$ chiral Weyl states in the same chirality). Getting 3 generations in GU relies on the Rarita–Schwinger / bundle-valued spinor sector ($\Omega^1 \otimes S$, etc.), which also introduces higher-spin / wrong-chirality states not yet shown to decouple.
 
+### 3. Augmented Torsion, Shiab Operator & Variational Obstruction ([`ShiabAudit.lean`](../GUCore/ShiabAudit.lean))
+
+- **Augmented torsion equivariance (**Proved**, **Positive** — Weinstein 2021 Lemma 7.2):** `augmented_torsion_equivariant` — for any associative `DiffRing` with a Leibniz derivation `d₀`, `T(ε, ϖ) = ϖ - ε⁻¹ d₀ ε` is strictly right-equivariant (`T((ε, ϖ)·h) = h⁻¹ T(ε, ϖ) h`) under `(ε, ϖ)·h = (ε h, h⁻¹ ϖ h + h⁻¹ d₀ h)` (correcting the `-` sign typo on the first line of Eq. 7.4).
+- **Exterior degree & dimension mismatch (**Proved**, **Kinematic**):** `shiab_degree_and_dim_audit` — on $Y^{14}$, $\dim \Lambda^2 = 91$, $\dim \Lambda^{12} = 91$, $\dim \Lambda^{13} = 14$, giving $\dim \Omega^2(\mathrm{ad}) = 8{,}281$ vs. $\dim \Omega^{13}(\mathrm{ad}) = 1{,}274$, with $14 - 2 = 12 \neq 13$ (forcing an extra $1$-form contraction $\Phi_1$).
+- **Commutator vs. anticommutator complexification obstruction (**Proved**, **Obstructed** — Nguyen–Polya 2021):** `commutator_trace_zero`, `anticommutator_skew_is_sym`, `anticommutator_leaves_skew` — the commutator `[X, Y]` of skew-symmetric matrices stays in $\mathfrak{so}(p, q)$ but is identically traceless (`Tr([X, Y]) = 0`), whereas the anticommutator `{X, Y}` of skew-symmetric matrices is symmetric (`∉ so(p, q)`), witnessed by `{J, J} = -2 I₂` (`trace = -4`). Multiplying by `i` in Eq. (8.1) forces complexification into $\mathfrak{u}(64, 64)$.
+- **Variational self-adjointness obstruction (**Proved**, **Obstructed**):** `quadratic_first_variation`, `variational_adjoint_obstruction` — the first variation of `⟨w, L w⟩` is `⟨α, (L + Lᵀ) w⟩`, not `2⟨α, L w⟩`, unless `L` is self-adjoint (`Lᵀ = L`); witnessed by `rotGenJ`, where `(L + Lᵀ) w = 0` while `L w ≠ 0`.
+
 ## Scheduled Pre-Committed Audits (Open)
 
 | Audit | Core Question | Status |
 | --- | --- | --- |
 | **A1 — Observerse signature & non-compact ghosts** | Fiber signature $(6,4)$, total $(7,7)/(9,5)$, indefinite Killing form ($24$ / $49$ ghost signs) | **Proved** in [`ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean) |
 | **A2 — $\mathrm{Spin}(7,7)$ spinor & generation count** | $64 = (16, 2_L) \oplus (\overline{16}, 2_R)$; 1 SM gen + 1 mirror gen, not 3 | **Proved** in [`Spin77Branching.lean`](../GUCore/Spin77Branching.lean) |
-| **A3 — Shiab operator existence (Nguyen–Polya 2021)** | Does the proposed gauge-equivariant Shiab map $\Omega^2(\mathrm{ad}\,P) \to \Omega^{13}(\mathrm{ad}\,P)$ exist as claimed in the 2021 draft? | **Open** (next target) |
+| **A3 — Shiab operator & variational obstruction** | Lemma 7.2 equivariance (positive); degree $12 \neq 13$, commutator/anticommutator complexification, and variational self-adjointness obstruction | **Proved** in [`ShiabAudit.lean`](../GUCore/ShiabAudit.lean) |
 | **A4 — Swerve equations & Einstein–Yang–Mills recovery** | Do the GU field equations reduce to 4D GR + SM Yang–Mills–Dirac on the pullback section $\iota^* : Y^{14} \to X^4$? | **Open** |
 | **A5 — Unitarity & ghost decoupling** | Does any mechanism in GU remove the 24 non-compact $\mathrm{Spin}(6,4)$ ghosts and mirror/impostor fermions? | **Open** (Level 2) |
 
@@ -44,5 +51,6 @@ Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unit
 
 - [`GUCore/ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean)
 - [`GUCore/Spin77Branching.lean`](../GUCore/Spin77Branching.lean)
+- [`GUCore/ShiabAudit.lean`](../GUCore/ShiabAudit.lean)
 - E. Weinstein, *Geometric Unity: Author's Working Draft* (April 1, 2021).
 - T. Nguyen & T. Polya, *A Response to Geometric Unity* (2021).
