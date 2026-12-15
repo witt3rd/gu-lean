@@ -22,4 +22,6 @@ lake env nl-fast --olean GUCore
 
 - `GUCore.lean`, `GUCore/ObserverseSignature.lean` — $Y^{14} = \mathrm{Met}(X^4)$ dimension, DeWitt $(6, 4)$ fiber signature, total $(7, 7)$ / $(9, 5)$ signature, and non-compact Killing-form ghost obstruction.
 - `GUCore/Spin77Branching.lean` — $\mathrm{Spin}(14)$ / $\mathrm{Spin}(7, 7)$ 64-dim Weyl spinor branching, Standard Model $16_L$ + mirror/impostor accounting, and 3-generation obstruction.
+- `GUCore/ShiabAudit.lean` — Audit A3: Lemma 7.2 augmented-torsion equivariance (positive), $Y^{14}$ degree mismatch, Nguyen–Polya anticommutator complexification obstruction, and variational self-adjointness obstruction.
+- `GUCore/SteelmanAudit.lean` — Audit A4: Steelman tests of Eq. (11.3) Rarita–Schwinger $832 = 192 + 576 + 64$ (positive) vs. `144` exotic/vector-like count, real skew-projection of `{X, Y}`, and cubic Swerve `(1, 1/2, 1/6)` weights vs. `Sᵀ = S`.
 - `docs/` — Scoreboard, parameter ledger, and methodology.

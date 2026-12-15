@@ -1,6 +1,6 @@
 # Geometric Unity Scoreboard
 
-Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unity** (Weinstein, 2013 Oxford lecture; April 1, 2021 draft). Summarizes [`ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean), [`Spin77Branching.lean`](../GUCore/Spin77Branching.lean), and [`ShiabAudit.lean`](../GUCore/ShiabAudit.lean).
+Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unity** (Weinstein, 2013 Oxford lecture; April 1, 2021 draft). Summarizes [`ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean), [`Spin77Branching.lean`](../GUCore/Spin77Branching.lean), [`ShiabAudit.lean`](../GUCore/ShiabAudit.lean), and [`SteelmanAudit.lean`](../GUCore/SteelmanAudit.lean).
 
 **Last updated:** 2026-12-15. Initial Level-1 algebraic & signature audit (`GUCore`).
 
@@ -37,6 +37,13 @@ Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unit
 - **Commutator vs. anticommutator complexification obstruction (**Proved**, **Obstructed** — Nguyen–Polya 2021):** `commutator_skew_is_skew`, `commutator_trace_zero`, `anticommutator_skew_is_sym`, `anticommutator_leaves_skew` — the commutator `[X, Y]` of skew-symmetric matrices stays in $\mathfrak{so}(p, q)$ but is identically traceless (`Tr([X, Y]) = 0`), whereas the anticommutator `{X, Y}` of skew-symmetric matrices is symmetric (`∉ so(p, q)`), witnessed by `{J, J} = -2 I₂` (`trace = -4`). Multiplying by `i` in Eq. (8.1) forces complexification into $\mathfrak{u}(64, 64)$.
 - **Variational self-adjointness obstruction (**Proved**, **Obstructed**):** `quadratic_first_variation`, `variational_adjoint_obstruction` — the first variation of `⟨w, L w⟩` is `⟨α, (L + Lᵀ) w⟩`, not `2⟨α, L w⟩`, unless `L` is self-adjoint (`Lᵀ = L`); witnessed by `rotGenJ`, where `(L + Lᵀ) w = 0` while `L w ≠ 0`.
 
+### 4. Steelman Audit of GU's Strongest Escape Hatches ([`SteelmanAudit.lean`](../GUCore/SteelmanAudit.lean))
+
+- **Rarita–Schwinger direct-sum identity (**Proved**, **Positive** — Weinstein §11.1–11.2, Eq. 11.3):** `rarita_schwinger_direct_sum_dim`, `gu_rarita_schwinger_832_split` — proves Eq. (11.3) for all $u, v \ge 1$ and verifies $832 = 192 + 576 + 64$, confirming that a genuine second copy of $S(Y^{14})$ reappears inside $R(U^4 \oplus V^{10})$ (Weinstein's "2 true families").
+- **2+1 exotic & vector-like accounting (**Proved**, **Obstructed**):** `gu_two_plus_one_exotic_and_vectorlike` — both true copies ($64 + 64 = 128$) remain strictly vector-like in 4D ($N_L = N_R = 32$), and the remaining 4D spin-½ "impostor" sector sits in $\dim R(V^{10}) = 9 \times 16 = 144 \neq 16$ of $\mathrm{Spin}(10)$ alongside $192$ 4D spin-3/2 states.
+- **Real skew-projection escape hatch (**Proved**, **Positive + Obstructed**):** `skewPart_is_skew`, `skewPart_anticomm_skew_eq_zero` — projecting onto $\mathfrak{so}(n)$ avoids complexification into $\mathfrak{u}(64, 64)$, **but** `skewPart({X, Y}) = 0` identically for all skew-symmetric $X, Y \in \mathfrak{so}(n)$, annihilating the anticommutator term in Eq. (8.1).
+- **Cubic Swerve weights & self-adjointness gate (**Proved**, **Positive + Obstructed** — §9, Eq. 9.4):** `swerve_cubic_scalar_derivative`, `swerve_self_adjoint_iff` — confirms that Weinstein's `(1, 1/2, 1/6)` Chern–Simons-like cubic weights integrate curvature in the 1D / self-adjoint case, while proving that in multi-component form `(S + Sᵀ) T = 2 S T` holds for all $T$ **iff** $S^T = S$.
+
 ## Scheduled Pre-Committed Audits (Open)
 
 | Audit | Core Question | Status |
@@ -44,14 +51,15 @@ Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unit
 | **A1 — Observerse signature & non-compact ghosts** | Fiber signature $(6,4)$, total $(7,7)/(9,5)$, indefinite Killing form ($24$ / $49$ ghost signs) | **Proved** in [`ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean) |
 | **A2 — $\mathrm{Spin}(7,7)$ spinor & generation count** | $64 = (16, 2_L) \oplus (\overline{16}, 2_R)$; 1 SM gen + 1 mirror gen, not 3 | **Proved** in [`Spin77Branching.lean`](../GUCore/Spin77Branching.lean) |
 | **A3 — Shiab operator & variational obstruction** | Lemma 7.2 equivariance (positive); degree $12 \neq 13$, commutator/anticommutator complexification, and variational self-adjointness obstruction | **Proved** in [`ShiabAudit.lean`](../GUCore/ShiabAudit.lean) |
-| **A4 — Swerve equations & Einstein–Yang–Mills recovery** | Do the GU field equations reduce to 4D GR + SM Yang–Mills–Dirac on the pullback section $\iota^* : Y^{14} \to X^4$? | **Open** |
-| **A5 — Unitarity & ghost decoupling** | Does any mechanism in GU remove the 24 non-compact $\mathrm{Spin}(6,4)$ ghosts and mirror/impostor fermions? | **Open** (Level 2) |
+| **A4 — Steelman escape hatches (Rarita–Schwinger, projection, cubic Swerve)** | Eq. (11.3) `832 = 192 + 576 + 64` (positive) + `144` exotic/vector-like count; `skewPart({X,Y}) = 0`; cubic Swerve `(1, 1/2, 1/6)` (positive) + `Sᵀ = S` iff | **Proved** in [`SteelmanAudit.lean`](../GUCore/SteelmanAudit.lean) |
+| **A5 — Unitarity & ghost decoupling (first-order spectrum)** | Does the linearized first-order Swerve action avoid the 24 non-compact $\mathrm{Spin}(6,4)$ ghosts and decouple the $192$ spin-3/2 + $144$-multiplet + mirror states? | **Open** (Level 2) |
 
 ## Sources
 
 - [`GUCore/ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean)
 - [`GUCore/Spin77Branching.lean`](../GUCore/Spin77Branching.lean)
 - [`GUCore/ShiabAudit.lean`](../GUCore/ShiabAudit.lean)
+- [`GUCore/SteelmanAudit.lean`](../GUCore/SteelmanAudit.lean)
 - E. Weinstein, [*Geometric Unity: 2013 Oxford Lecture*](https://geometricunity.org/2013-oxford-lecture/) (May 23, 2013).
 - E. Weinstein, *Geometric Unity: Author's Working Draft* (April 1, 2021).
 - [*A Portal Special Presentation — Geometric Unity: A First Look*](https://theportal.wiki/wiki/A_Portal_Special_Presentation-_Geometric_Unity:_A_First_Look) (The Portal Wiki).
