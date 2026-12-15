@@ -23,8 +23,8 @@ of Audit A3 for Geometric Unity (Weinstein, April 1, 2021 draft, §§7–9; Nguy
    With `dim so(7, 7) = 91`, `dim Ω²(ad) = 91 × 91 = 8,281` and `dim Ω¹³(ad) = 14 × 91 = 1,274`.
    Since `14 - 2 = 12 ≠ 13`, the Hodge star maps `Ω² → Ω¹²`, missing `Ω¹³` by degree `1` and
    forcing an extra `1`-form contraction factor `Φ₁` (Eq. 8.1, §9).
-3. **Commutator vs. Anticommutator Obstruction — OBSTRUCTED (`commutator_trace_zero`,
-   `anticommutator_skew_is_sym`, `anticommutator_leaves_skew`):**
+3. **Commutator vs. Anticommutator Obstruction — OBSTRUCTED (`commutator_skew_is_skew`,
+   `commutator_trace_zero`, `anticommutator_skew_is_sym`, `anticommutator_leaves_skew`):**
    Eq. (8.1) proposes a Shiab contraction `i^{(1±1)/2} [(ε⁻¹ Φ_r ε) ∧ ⋆η]_±`:
    - For any two `2 × 2` (and in general `n × n`) matrices `A, B`, the **commutator** `[A, B] = AB - BA`
      of skew-symmetric matrices stays skew-symmetric (`∈ so(n)`), **but its trace vanishes identically**
@@ -34,7 +34,8 @@ of Audit A3 for Geometric Unity (Weinstein, April 1, 2021 draft, §§7–9; Nguy
      algebra `so(p, q)` (witnessed explicitly by `A = B = [[0, 1], [-1, 0]]`, where `{A, A} = -2 I₂`
      is nonzero and symmetric). Multiplying by `i` maps into `u(64, 64)` (complexification), matching
      the Nguyen–Polya (2021) domain/complexification obstruction.
-4. **Variational Adjoint Obstruction — OBSTRUCTED (`quadratic_variation_adjoint_obstruction`):**
+4. **Variational Adjoint Obstruction — OBSTRUCTED (`quadratic_first_variation`,
+   `variational_adjoint_obstruction`):**
    In a finite-dimensional bilinear pairing `I(w) = ⟨w, L w⟩`, the first variation along `α` is
    `⟨α, L w⟩ + ⟨w, L α⟩ = ⟨α, (L + Lᵀ) w⟩`. It equals `2 ⟨α, L w⟩` (or recovers `L w = 0` alone)
    only when `L` is symmetric (`Lᵀ = L`); for any non-symmetric operator `L` (witnessed on `ℝ²`),
@@ -158,7 +159,39 @@ def Mat2.IsSkew (X : Mat2) : Prop := X.transpose = X.neg
 
 def Mat2.IsSym (X : Mat2) : Prop := X.transpose = X
 
-/-- **(A3.3a, Obstruction)** For all matrices `X, Y`, the commutator `[X, Y]` is traceless:
+/-- **(A3.3a, Kinematic)** The commutator `[X, Y] = XY - YX` of two skew-symmetric matrices
+    remains skew-symmetric (`∈ so(n)`). -/
+theorem commutator_skew_is_skew (X Y : Mat2) (hX : X.IsSkew) (hY : Y.IsSkew) :
+    (Mat2.comm X Y).IsSkew := by
+  cases X with | mk x11 x12 x21 x22 =>
+  cases Y with | mk y11 y12 y21 y22 =>
+  simp only [Mat2.IsSkew, Mat2.transpose, Mat2.neg, Mat2.mk.injEq] at hX hY
+  rcases hX with ⟨hx11, hx12, hx21, hx22⟩
+  rcases hY with ⟨hy11, hy12, hy21, hy22⟩
+  have hx11' : x11 = 0 := by omega
+  have hx22' : x22 = 0 := by omega
+  have hy11' : y11 = 0 := by omega
+  have hy22' : y22 = 0 := by omega
+  subst hx11'; subst hx22'; subst hy11'; subst hy22'
+  simp only [Mat2.IsSkew, Mat2.comm, Mat2.sub, Mat2.mul, Mat2.transpose, Mat2.neg, Mat2.mk.injEq]
+  have h1 : x12 * y21 = y21 * x12 := Int.mul_comm _ _
+  have h2 : x21 * y12 = y12 * x21 := Int.mul_comm _ _
+  have h3 : x21 = -x12 := by omega
+  have h4 : y21 = -y12 := by omega
+  subst h3; subst h4
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have : x12 * -y12 = -(x12 * y12) := Int.mul_neg _ _
+    have : y12 * -x12 = -(y12 * x12) := Int.mul_neg _ _
+    have : x12 * y12 = y12 * x12 := Int.mul_comm _ _
+    omega
+  · omega
+  · omega
+  · have : -x12 * y12 = -(x12 * y12) := Int.neg_mul _ _
+    have : -y12 * x12 = -(y12 * x12) := Int.neg_mul _ _
+    have : x12 * y12 = y12 * x12 := Int.mul_comm _ _
+    omega
+
+/-- **(A3.3b, Obstruction)** For all matrices `X, Y`, the commutator `[X, Y]` is traceless:
     `Tr([X, Y]) = 0`. A pure commutator contraction cannot produce a nonzero trace / Ricci scalar. -/
 theorem commutator_trace_zero (X Y : Mat2) :
     (Mat2.comm X Y).trace = 0 := by
@@ -260,8 +293,20 @@ theorem variational_adjoint_obstruction :
     complexification obstruction (`Tr([X,Y]) = 0`, `{J,J} ∉ so(n)`), and the variational
     self-adjointness obstruction. -/
 theorem shiab_audit_capstone :
+    (∀ {R : Type} (D : DiffRing R) (one : R),
+      (∀ a, D.mul one a = a) →
+      (∀ a b c, D.mul a (D.sub b c) = D.sub (D.mul a b) (D.mul a c)) →
+      (∀ a b c, D.mul (D.sub a b) c = D.sub (D.mul a c) (D.mul b c)) →
+      ∀ eps epsInv h hInv varpi : R, D.mul epsInv eps = one →
+        let eps' := D.mul eps h
+        let epsInv' := D.mul hInv epsInv
+        let varpi' := D.add (D.mul (D.mul hInv varpi) h) (D.mul hInv (D.d0 h))
+        let T_old := D.sub varpi (D.mul epsInv (D.d0 eps))
+        let T_new := D.sub varpi' (D.mul epsInv' (D.d0 eps'))
+        T_new = D.mul (D.mul hInv T_old) h) ∧
     (binom 14 2 = 91 ∧ binom 14 12 = 91 ∧ binom 14 13 = 14 ∧
      binom 14 2 * soDim 14 = 8281 ∧ binom 14 13 * soDim 14 = 1274 ∧ 14 - 2 ≠ 13) ∧
+    (∀ X Y : Mat2, X.IsSkew → Y.IsSkew → (Mat2.comm X Y).IsSkew) ∧
     (∀ X Y : Mat2, (Mat2.comm X Y).trace = 0) ∧
     (∀ X Y : Mat2, X.IsSkew → Y.IsSkew → (Mat2.anticomm X Y).IsSym) ∧
     (rotGenJ.IsSkew ∧ ¬ (Mat2.anticomm rotGenJ rotGenJ).IsSkew ∧
@@ -271,7 +316,10 @@ theorem shiab_audit_capstone :
       Vec2.dot α ((Mat2.add L L.transpose).apply w)) ∧
     ((Mat2.add rotGenJ rotGenJ.transpose).apply ⟨1, 0⟩ = ⟨0, 0⟩ ∧
      rotGenJ.apply ⟨1, 0⟩ ≠ ⟨0, 0⟩) :=
-  ⟨shiab_degree_and_dim_audit,
+  ⟨fun D one h1 h2 h3 eps epsInv h hInv varpi hE =>
+     augmented_torsion_equivariant D one h1 h2 h3 eps epsInv h hInv varpi hE,
+   shiab_degree_and_dim_audit,
+   commutator_skew_is_skew,
    commutator_trace_zero,
    anticommutator_skew_is_sym,
    ⟨anticommutator_leaves_skew.1, anticommutator_leaves_skew.2.1, anticommutator_leaves_skew.2.2.2⟩,
