@@ -1,0 +1,25 @@
+# gu-lean
+
+Pre-committed, machine-checked **Lean 4.36.0** audit of **Geometric Unity** (Weinstein, 2013 Oxford lecture & April 2021 draft).
+
+`GUCore` is zero-Mathlib Core Lean 4.36.0 (`0 sorry`, `0 custom axioms`, dual-kernel verified with `nl-fast`).
+
+## Status & Scoreboards
+
+- **[docs/GU_STATUS.md](docs/GU_STATUS.md)** — Single scoreboard: proved kinematic/algebraic theorems, obstructions (non-compact ghost signs, Nguyen–Polya Shiab critique, chirality/impostor accounting), conditional claims, and open Level-2 obligations.
+- **[docs/PARAMETER_LEDGER.md](docs/PARAMETER_LEDGER.md)** — Honest count of inputs vs. genuine predictions.
+- **[docs/METHODOLOGY.md](docs/METHODOLOGY.md)** — Frozen-test and epistemic-labeling protocol (`Proved`, `Kinematic`, `Hypothesis`, `Obstructed`, `Data gate`).
+
+## Build & Verify
+
+```bash
+# Requires Lean 4.36.0 (see lean-toolchain / mise.toml)
+lake build GUCore
+lake env nl-fast --olean GUCore
+```
+
+## Layout
+
+- `GUCore.lean`, `GUCore/ObserverseSignature.lean` — $Y^{14} = \mathrm{Met}(X^4)$ dimension, DeWitt $(6, 4)$ fiber signature, total $(7, 7)$ / $(9, 5)$ signature, and non-compact Killing-form ghost obstruction.
+- `GUCore/Spin77Branching.lean` — $\mathrm{Spin}(14)$ / $\mathrm{Spin}(7, 7)$ 64-dim Weyl spinor branching, Standard Model $16_L$ + mirror/impostor accounting, and 3-generation obstruction.
+- `docs/` — Scoreboard, parameter ledger, and methodology.

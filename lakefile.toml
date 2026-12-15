@@ -1,0 +1,6 @@
+name = "gu-lean"
+version = "0.1.0"
+defaultTargets = ["GUCore"]
+
+[[lean_lib]]
+name = "GUCore"

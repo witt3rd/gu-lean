@@ -1,0 +1,17 @@
+# Methodology
+
+This repository applies the pre-committed falsification and Lean 4 verification protocol developed in `witt3rd/vortex` to **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture and April 2021 draft).
+
+## Core Principles
+
+1. **Freeze tests before scoring.** Every candidate mechanism, operator definition, or branching claim is evaluated against explicit, pre-stated mathematical and physical gates (existence, gauge equivariance, unitarity / absence of ghosts, chirality, and precision data).
+2. **Separate Level 1 from Level 2.**
+   - **Level 1 (Kinematic / Algebraic / Obstruction):** Pure dimension counts, signature counts, Lie-algebra / spinor branching, Killing-form signs, and existence/well-definedness of proposed operators. Machine-checked in Lean 4.36.0 with zero `sorry` and zero custom axioms.
+   - **Level 2 (Dynamical):** A complete, ghost-free action, symmetry breaking to $\mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ at observed scales, quantitative mass/coupling predictions, and quantization.
+3. **Strict epistemic labels.** Every entry in [`GU_STATUS.md`](GU_STATUS.md) carries one of:
+   - **Proved** — Machine-checked theorem in Lean 4.36.0 (dual-kernel verified with `nl-fast`).
+   - **Kinematic** — True for any mathematical structure with the stated symmetry/signature; does not by itself validate GU as physics.
+   - **Hypothesis** — Physical identification assumed by the draft, not derived from dynamics.
+   - **Obstructed / Falsified** — A proved mathematical obstruction or conflict with a physical gate (e.g., wrong-sign kinetic terms, missing operator well-definedness, or mirror-fermion doubling).
+   - **Open** — Unfinished in the 2021 draft or awaiting formalization.
+4. **Same-commit scoreboard discipline.** Every change to `GUCore/` or audit notes updates [`GU_STATUS.md`](GU_STATUS.md) in the same commit.
