@@ -30,6 +30,8 @@ lake env nl-fast --olean GUCore
 
 [Audit directory and module provenance](docs/README.md) · [Research workflow](.agents/skills/gu-research/SKILL.md) · [Correction workflow](.agents/skills/gu-correspondence/SKILL.md)
 
+The four paths below remain public import facades. Read the [module map](docs/README.md#module-map) to distinguish source transcriptions, tests and reconstructions. Use `python3 tools/provenance.py GU-001` to trace affected claims. The [migration record](docs/MIGRATION.md) distinguishes Lean replay from unavailable independent checks.
+
 - `GUCore.lean`, `GUCore/ObserverseSignature.lean` — $Y^{14} = \mathrm{Met}(X^4)$ dimension, DeWitt $(6, 4)$ fiber signature, total $(7, 7)$ / $(9, 5)$ signature, and noncompact generator counts, not physical ghost counts.
 - `GUCore/Spin77Branching.lean` — $\mathrm{Spin}(14)$ / $\mathrm{Spin}(7, 7)$ 64-dim Weyl spinor branching, component counts and hypercharge sums; physical chirality and family identification under review.
 - `GUCore/ShiabAudit.lean` — Audit A3: augmented-torsion cancellation for a different sign from (6.13), form degrees and finite-dimensional matrix tests.

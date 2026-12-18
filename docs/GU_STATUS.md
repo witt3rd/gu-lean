@@ -12,11 +12,13 @@ Single status page for the machine-checked Lean 4.37.0 audit of **Geometric Unit
 
 **Impact index:** [machine-readable relationships](../registry/provenance.json) · `python3 tools/provenance.py GU-001`. An edge requests review, not automatic invalidation. The narrative register controls the scope and attribution of each finding.
 
+**Layered migration:** [module map](README.md#module-map) · [verification and open checks](MIGRATION.md). The old imports re-export the original declaration names. Line citations in the assessment refer to the frozen baseline. Neither a fresh dual-kernel check nor an independent migration audit is claimed.
+
 ## Labels
 
 | Label | Meaning |
 | --- | --- |
-| **Proved** | Machine-checked theorem in `GUCore` (zero Mathlib, zero `sorry`, dual-kernel `nl-fast` verified). |
+| **Proved** | Historical baseline label (Lean and reported dual-kernel check). Current migration: **Lean-only**, independent replay outstanding. See the verification record; the physical reading is not certified. |
 | **Kinematic** | True for any bundle/group with the stated dimensions or signature; does not distinguish GU dynamically. |
 | **Obstructed** | Proved mathematical obstruction or unitarity/chirality conflict that the 2021 draft does not resolve. |
 | **Open** | Unfinished in the 2021 draft or scheduled for a subsequent pre-committed audit module. |
@@ -36,7 +38,7 @@ Single status page for the machine-checked Lean 4.37.0 audit of **Geometric Unit
 - **Dimension check, not a branching proof:** `spin14_to_spin10_spin4_branching` checks the dimensions of the proposed decomposition. The representation-theoretic input is that under $\mathrm{Spin}(14) \supset \mathrm{Spin}(10) \times \mathrm{Spin}(4)$, the 64-dim Weyl spinor decomposes as
   $$64 = (16, 2_L) \oplus (\overline{16}, 2_R)$$
   matching $16 \cdot 2 + 16 \cdot 2 = 64$.
-- **Single-Weyl component count (kinematic):** [`single_weyl_64_not_three_generations`](../GUCore/Spin77Branching.lean#L98) — both counts are defined as `weylDimEven 5`. Subtracting them gives zero, and 64 is less than 96. No representation action, reality constraint, symmetry breaking or mass spectrum occurs in this theorem. It does not establish an independent mirror family. The draft also uses one-form-valued spinors (pp. 64–65).
+- **Single-Weyl component count (kinematic):** [`single_weyl_64_not_three_generations`](https://github.com/witt3rd/gu-lean/blob/af61dae/GUCore/Spin77Branching.lean#L98) — both counts are defined as `weylDimEven 5`. Subtracting them gives zero, and 64 is less than 96. No representation action, reality constraint, symmetry breaking or mass spectrum occurs in this theorem. It does not establish an independent mirror family. The draft also uses one-form-valued spinors (pp. 64–65).
 
 ### 3. Augmented Torsion, Shiab Operator & Variational Obstruction ([`ShiabAudit.lean`](../GUCore/ShiabAudit.lean))
 
@@ -48,7 +50,7 @@ Single status page for the machine-checked Lean 4.37.0 audit of **Geometric Unit
 ### 4. Steelman Audit of GU's Strongest Escape Hatches ([`SteelmanAudit.lean`](../GUCore/SteelmanAudit.lean))
 
 - **Rarita–Schwinger dimension identity (kinematic — Weinstein §11.1–11.2, Eq. 11.3):** `rarita_schwinger_direct_sum_dim`, `gu_rarita_schwinger_832_split` — checks the dimension identity associated with Eq. (11.3) and verifies $832 = 192 + 576 + 64$. Establishing an equivariant direct sum and identifying a second physical family require more than dimension equality.
-- **2+1 component accounting (kinematic):** [`gu_two_plus_one_exotic_and_vectorlike`](../GUCore/SteelmanAudit.lean#L119) checks equal assigned counts and the numbers 144, 576 and 192. The name goes beyond the proposition: vector-like pairing and the low-energy content of the 144-dimensional sector remain open.
+- **2+1 component accounting (kinematic):** [`gu_two_plus_one_exotic_and_vectorlike`](https://github.com/witt3rd/gu-lean/blob/af61dae/GUCore/SteelmanAudit.lean#L119) checks equal assigned counts and the numbers 144, 576 and 192. The name goes beyond the proposition: vector-like pairing and the low-energy content of the 144-dimensional sector remain open.
 - **Real skew-projection escape hatch for arbitrary $\mathfrak{so}(p, q)$ (**Proved**, **Positive + Obstructed**):** `StarRing.skewPart_is_skew`, `StarRing.skewPart_anticomm_skew_eq_zero`, `indef_boost_anticomm_projection_zero` — for *any* associative ring with anti-involution (`X† = η⁻¹ Xᵀ η`, covering $\mathfrak{so}(p, q)$ in all dimensions and signatures including $\mathfrak{so}(6, 4)$ and $\mathfrak{so}(7, 7)$), projecting via `skewPart M = M - M†` stays strictly real inside $\mathfrak{so}(p, q)$, **but** `skewPart({X, Y}) = 0` identically for all skew-adjoint $X, Y \in \mathfrak{so}(p, q)$, annihilating the raw product, not the draft’s product multiplied by `i` (real examples: Euclidean `so(2)` and indefinite `so(1, 1)`).
 - **Scalar polynomial and matrix tests (not the field variation):** `swerve_cubic_scalar_derivative`, `swerve_self_adjoint_iff`, `swerve_variation_self_adjoint_iff`, `swerve_self_adjoint_obstruction_witness` — check an integer polynomial with normalized coefficients `(1, 1/2, 1/6)` and show for the encoded matrices that the first variation `⟨α, S(T)⟩ + ⟨T, S(α)⟩` equals `2 ⟨α, S(T)⟩` (equivalently `(S + Sᵀ) T = 2 S T`) for all $T, \alpha$ **iff** $S^T = S$ (witnessed by `rotGenJ`).
 
