@@ -1,6 +1,10 @@
 # gu-lean
 
-Pre-committed, machine-checked Lean 4.37.0 audit of **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture & April 2021 draft), applying the same epistemic discipline, zero-`sorry` dual-kernel verification (`nl-fast`), and public falsification scoreboard methodology developed in `witt3rd/vortex`.
+**First principle: Audit the correspondence between the physical claim and the mathematical theorem as rigorously as you audit the proof.**
+
+Before marking a claim **Proved**, cite the source passage and compare it with the Lean declaration’s actual hypotheses and conclusion. State what was assumed, what was proved and what remains open. A dimension count alone proves neither a representation decomposition nor a physical particle spectrum. Apply the same standard to objections as to the theory.
+
+Lean 4.37.0 audit of **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture and April 2021 draft).
 
 ## Research scope
 
