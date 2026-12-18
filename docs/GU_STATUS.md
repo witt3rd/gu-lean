@@ -12,7 +12,7 @@ Single status page for the machine-checked Lean 4.37.0 audit of **Geometric Unit
 
 **Impact index:** [machine-readable relationships](../registry/provenance.json) · `python3 tools/provenance.py GU-001`. An edge requests review, not automatic invalidation. The narrative register controls the scope and attribution of each finding.
 
-**Layered migration:** [module map](README.md#module-map) · [verification and open checks](MIGRATION.md). The old imports re-export the original declaration names. Line citations in the assessment refer to the frozen baseline. Neither a fresh dual-kernel check nor an independent migration audit is claimed.
+**Layered migration:** [module map](README.md#module-map) · [verification and open checks](MIGRATION.md). The old imports re-export the original declaration names. Line citations in the assessment refer to the frozen baseline. `74bc3eb`: 86 named blocks retained; clean Lean builds, replay and identical public probes. `nl-fast` and `lean4lean` could not load the artifacts. Independent kernel verification and migration review remain outstanding.
 
 ## Labels
 
