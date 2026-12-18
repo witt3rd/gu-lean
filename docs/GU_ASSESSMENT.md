@@ -1,6 +1,6 @@
 # Geometric Unity: what do the equations establish?
 
-**Stage 1 of 5 · Fermion source fidelity · 18 December 2026 · First pass, independent review pending**
+**Stages 1–2 of 5 · Fermion source fidelity and consistency · 18 December 2026 · First pass, independent review pending**
 
 [Mandate, source fingerprint and stop rule](RESEARCH_AGENDA.md) · [Baseline Lean sources](https://github.com/witt3rd/gu-lean/tree/af61daecf5eb310a573be475a1e52dbb9fcce6b1/GUCore) · [Scoreboard](GU_STATUS.md)
 
@@ -90,3 +90,82 @@ The strongest counterreading is that §12.9 is explicitly an illustration, not t
 **Stage 1 judgment:** retain the geometric explanation for recurring spinor representations. Withdraw the single-half-spinor count as a refutation of the draft’s 2+1 proposal. Do not report three observed light chiral families as derived. The missing physical step is selection by the interactions and dynamics, not space for another 64 components.
 
 **Scope:** Source-level comparison only. I inspected the cited passages, including rendered pp. 53, 61 and 62, and the A2 and relevant A4 declarations. I did not reconstruct all gauge branching tables, evaluate the full field equations, run Lean or `nl-fast`, or start A5. The [remaining stages](RESEARCH_AGENDA.md) and independent review are outstanding.
+
+## 2. Consistency: does the first-order construction work as written?
+
+**One printed identity fails a direct check; two broad objections in our baseline audit exceed their evidence.** The tilted gauge action and augmented torsion have incompatible signs. In contrast, a real-matrix anticommutator is not the operation the draft explicitly allows, and a count of noncompact generators is not a spectrum of physical ghosts. The claimed first variation of the full action remains unestablished in this review.
+
+This is a retrospective source comparison, not a new Lean verification. Equation and page numbers below refer to the April 2021 draft. The negative labels follow [ETHOS](../ETHOS.md). They attach to the stated proposition or inference, not to GU as a whole.
+
+### 2.1 Highest priority: Lemma 7.2 fails under the printed action
+
+The draft wants the difference of two connections to transform by conjugation. That is a sound principle **when both connections receive the same inhomogeneous term**. Check the signs before using it. Write $d_0=d_{A_0}$ and $b=h^{-1}d_0h$. Equations (6.4), (6.9) and (6.13) use the tilted element $(h,-b)$. Equations (6.22) and (7.3) give $T=\varpi-\varepsilon^{-1}d_0\varepsilon$. Thus the printed rule and the Leibniz rule give
+
+$$
+\varpi'=h^{-1}\varpi h-b,\qquad
+(\varepsilon h)^{-1}d_0(\varepsilon h)=h^{-1}(\varepsilon^{-1}d_0\varepsilon)h+b,
+$$
+
+$$\boxed{T'=h^{-1}Th-2b.}$$
+
+**Witness in the stated gauge setting.** Take the identity element $(\varepsilon,\varpi)=(1,0)$ and a smooth central gauge transformation $h=e^{if}I$ of the draft’s $U(64,64)$ bundle, with real $f$ supported in a chart and $df\ne0$ somewhere. Scalar matrices commute with the connection, so $b=i\,df\,I$. Initially $T=0$. After the printed action it is $-2i\,df\,I$, whereas conjugating zero gives zero. This uses a genuine invertible gauge transformation, not an arbitrary matrix substituted for one.
+
+**Conclusion refuted, narrowly:** the universal equivariance of (7.3) under (6.13) as printed. **Argument failure:** in (7.4) the first line has the minus sign and the next uses plus. The same change occurs in (6.20): the two entries of the bi-connection do not both transform with the asserted plus term under the written action. This is not just a choice between two consistent global sign conventions.
+
+**Strongest counterreading.** The author likely intended the simultaneous transformation of two connections, under which the difference is indeed covariant. The existing Lean result verifies the cancellation for that plus-sign rule. But the minus sign also makes the stabilizer equation (6.6) and the cancellation in the projection (6.11)–(6.14) work. Replacing it only in (7.4) is not verification of the entire preceding construction. This finding does not rule out a consistently reformulated theory.
+
+| Source passage and locator | Lean declaration with binders and hypotheses | Added assumptions or changed scope | What follows, what remains open |
+|---|---|---|---|
+| pp. 36–40, (6.4), (6.9), (6.13), (6.20), (7.3)–(7.4): tilted right action and equivariance | [A3 `augmented_torsion_equivariant`](../GUCore/ShiabAudit.lean#L69) `{R : Type} (D : DiffRing R) (one : R)`; left unit, left/right distributivity over subtraction; `(eps epsInv h hInv varpi : R)` with `D.mul epsInv eps = one` | `varpi'` uses **addition** of `hInv * d0 h`; `epsInv'` is defined as `hInv * epsInv`. No inverse hypothesis on `hInv` is required for the algebraic identity. The integer witness uses zero derivation and cannot detect this sign difference. | **Positive** for the encoded plus rule. **Reconstruction failure** if reported as the printed rule. **Conclusion refuted** for that printed rule by the nonconstant phase above; this counterexample is a hand deduction, not a Lean theorem. |
+
+### 2.2 Observerse: signature choices are not a particle census
+
+At a point a symmetric four-dimensional metric has ten independent entries. The bundle of nondegenerate metrics of a fixed signature is open in each such fibre, hence the total dimension is fourteen. For the ordinary double contraction there are seven positive directions and three negative mixed directions. Changing the trace sign changes the count by one. The draft calls the trace choice discretionary on p. 19 and explicitly chooses split signature on p. 22. The audit’s DeWitt parameter is one way of encoding the choice, not an independently identified GU coupling. In that parametrization the trace direction $h=g$ has norm proportional to $4-16\lambda$, explaining the threshold $1/4$.
+
+| Source passage and locator | Lean declaration with binders and hypotheses | Added assumptions or changed scope | What follows, what remains open |
+|---|---|---|---|
+| pp. 19, 22, (3.8)–(3.9), §3.5: trace and relative sign choices | [A1 `observerse_dim_eq_14`, `dewitt_lorentzian_fiber_signature`, `observerse_total_signature`](../GUCore/ObserverseSignature.lean#L76), closed propositions at the encoded signatures | `dewittFiberSig` moves one count by definition; no tensor or $\lambda$ binder. Match sign order before comparing the draft’s $(4,6)$ with $(6,4)$. | **Kinematic:** dimension and conditional signature arithmetic agree. **Reconstruction failure** if the choices are described as forced by the geometry. |
+| pp. 22–24, (3.19), (3.27)–(3.34), and pp. 43–45, (9.1)–(9.8): objection from kinetic signs | [A1 `so_pq_compact_iff (s : Signature)` and `spin64_and_spin77_indefinite_killing`](../GUCore/ObserverseSignature.lean#L149), latter a closed count | Counts $pq$ for orthogonal algebras. No kinetic operator, inner product on physical states or constrained quotient. The draft’s `ad` in (3.34) uses $\mathfrak u(64,64)$, not just $\mathfrak{so}(7,7)$. | **Kinematic:** 24 and 49 are noncompact generator counts for the named subalgebras. **Reconstruction failure:** treating these as physical ghost multiplicities in GU. Unitarity is open, not established by defeating this objection. |
+
+An unrestricted Yang–Mills term using an indefinite invariant form raises a serious relative-sign problem. It is not sufficient to establish which modes propagate in the draft’s constrained first-order system. We did not perform A5.
+
+### 2.3 Shiab: which operation is actually proposed?
+
+Equation (8.1) is a family of candidate contractions, not the Hodge star alone. On p. 42 the author says the earlier preferred choice could not be located. Nevertheless (9.3) gives a concrete expression to inspect. Both facts matter: one cannot treat the preferred choice as available, or ignore the printed candidate.
+
+**Form degrees.** For input degree 2 in dimension 14, the first term of (9.3) has degree $1+12=13$. In the second term the inner wedge has degree $2+12=14$, its star gives 0, wedging with the one-form gives 1, and the outer star gives 13. Thus the two terms have the requested degree. This does not establish their internal algebra type or the asserted annihilation of Weyl curvature.
+
+**Coefficient algebra.** Equation (3.34) specifies a pseudo-unitary adjoint bundle. For the Hermitian-form adjoint $X^\dagger=H^{-1}\overline X^T H$, if $X^\dagger=-X$ and $Y^\dagger=-Y$, then $P=XY+YX$ obeys $P^\dagger=P$. But $(iP)^\dagger=-iP$. This is precisely why the factor of $i$ in (8.1) and (12.27) matters. For example $X=Y=iI$ gives $iP=-2iI$, nonzero and in the same Lie algebra. A real skew projection of the unmultiplied product would instead give zero. These are different operations.
+
+| Source passage and locator | Lean declaration with binders and hypotheses | Added assumptions or changed scope | What follows, what remains open |
+|---|---|---|---|
+| pp. 43, 66, (9.2)–(9.3), (12.24): two-forms to thirteen-forms | [A3 `shiab_degree_and_dim_audit`](../GUCore/ShiabAudit.lean#L116), closed binomial arithmetic, coefficient dimension `soDim 14` | Uses rank 91. The actual (3.34) fibre has real dimension $128^2=16384$; the corresponding form fibre ranks are $91\cdot16384$ and $14\cdot16384$. These are not dimensions of spaces of smooth sections. | **Reconstruction failure** for the ranks of the full adjoint bundle. **Argument failure** if unequal ranks or $14-2=12$ are used to exclude a contraction. It need not be invertible. |
+| pp. 41–42, 66, (8.1), (8.7), (12.26)–(12.27): bracket choices | [A3 `commutator_trace_zero (X Y : Mat2)`](../GUCore/ShiabAudit.lean#L196), `anticommutator_skew_is_sym (X Y : Mat2)` with both skew; [A4 `StarRing.skewPart_anticomm_skew_eq_zero`](../GUCore/SteelmanAudit.lean#L192) `{R : Type} (S : StarRing R) (x y : R)` with both `S.IsSkew` | Integer two-by-two examples and the abstract unmultiplied product. No conjugate-linear action on $i$ in the projection theorem. The draft expressly includes $i$. | **Positive** for the stated real projection identity. **Reconstruction failure** if applied to the draft’s $iP$. The coefficient-level objection does not establish failure of the full operator. |
+| pp. 42–44, §8.2, (9.3) and footnote 10: Einstein-like contraction kills Weyl curvature | No A1–A4 declaration takes the invariant forms, a Weyl tensor and a metric as inputs and proves that conclusion. | Degree counting and closure of coefficients omit the actual contraction, normalization, bracket choices and curvature decomposition. | **Open.** The assertion is not established by the displayed degree or matrix checks. The missing historical choice alone is not disproof of the displayed candidate. |
+
+The prior scoreboard associated the matrix objection with Nguyen–Polya. This review tests the objection **as encoded here** against the April draft. It has not verified the full external critique against its original target; no verdict on that paper is implied.
+
+### 2.4 Swerve: the two displayed versions of the action need reconciliation
+
+The most direct issue comes before integration by parts. On p. 44, (9.4) presents a compact pairing and an expanded integral as equal. With the ordinary Hodge star of (12.24) and the target in (9.2), two checks are possible directly on the printed expressions.
+
+1. **Degree.** Call the proposed Shiab map $S:\Omega^2\to\Omega^{13}$. In the compact pairing, $\star S(\cdot)$ is a one-form, suitable for pairing with $T$. But the expanded integral prints $T\wedge\star S(\cdot)$, of degree $1+1=2$, not 14. The displayed mass integral $T\wedge\star T$ does have degree 14. The same Hodge star cannot play both roles without an additional convention or correction.
+2. **Normalization.** The compact expression puts $\kappa_1/2$ on the quadratic torsion pairing; the expanded integral prints $\kappa_1$ multiplying $\int\mathrm{Tr}(T\wedge\star T)$. At fixed metric and $\varepsilon$, varying $\varpi$ changes $T$ by $\alpha$. A symmetric quadratic term contributes twice its coefficient. The compact coefficient gives the $\kappa_1$ dependence of (9.7); the expanded one gives twice that under the same pairing convention. No compensating definition was identified in the cited passage.
+
+**Argument failure as printed:** the two lines do not justify a single unambiguous variation under these conventions. A notational or typesetting error is plausible. This is not a proof that no action could yield (9.7).
+
+| Source passage and locator | Lean declaration with binders and hypotheses | Added assumptions or changed scope | What follows, what remains open |
+|---|---|---|---|
+| pp. 43–45, (9.2)–(9.7): equality of the compact and expanded actions | No baseline theorem equates these integrals. [A4 `swerveCubic1D`](../GUCore/SteelmanAudit.lean#L294) `(F0 c1 c2 k1 T : Int)` is a definition. | Integer scalar polynomial, no wedge, Hodge operator, metric pairing or boundary. Uses half the mass coefficient before clearing denominators. | **Argument failure** in the displayed passage under ordinary form conventions. The mass-term discrepancy matters for nonzero $\kappa_1$. |
+| pp. 44–45, (9.4), (9.7): cubic variation | [A4 `swerve_cubic_scalar_derivative (F0 c1 c2 k1 T s : Int)`](../GUCore/SteelmanAudit.lean#L307) | After division by six the model uses $c_2T^3/6$; the draft writes $[T,T]/3$ inside a pairing. A coefficient dictionary and cyclicity under variation are needed. | **Positive:** exact scalar polynomial expansion. **Reconstruction failure** if advertised as verification of the draft’s weights. A bracket convention can account for a factor of two; the differing numerals alone are not a refutation. |
+| pp. 44–45, (9.5)–(9.8): recovery of the field equation | [A4 `swerve_variation_self_adjoint_iff (S : Mat2)`](../GUCore/SteelmanAudit.lean#L388), equality for all `T α : Vec2` iff `S.IsSym`; `swerve_self_adjoint_obstruction_witness` uses `rotGenJ` | Fixed integer matrix and dot product, not a differential operator on forms. The relevant bilinear expression pairs $T$ with the composition involving $S d_B$, not $S$ alone. | **Positive:** the finite-dimensional iff. **Reconstruction failure** if the rotation matrix is taken to refute the GU variation. Formal adjoint, boundary terms, cubic symmetry and the redundancy in (9.6) remain open. |
+
+For clarity, if the quadratic contribution is $B(T,T)/2$, its variation is $[B(\alpha,T)+B(T,\alpha)]/2$. Recovering $B(\alpha,T)$ for every pair requires symmetry of **that bilinear form**. For forms on $Y$ this involves the pairing, covariant derivative, coefficients and admissible boundary conditions. It is not even an ordinary endomorphism-adjoint question for a bare map from degree 2 to degree 13. Likewise three placements of a variation in a cubic term cannot simply be counted as equal without checking the product. This is the obligation the scalar model leaves unresolved.
+
+### 2.5 Stage 2 judgment and review boundary
+
+- **Retain:** conditional dimension arithmetic, cancellation for the plus-sign rule, the correct exterior degrees of (9.3), pseudo-unitary closure of the indicated coefficient product, and the finite-dimensional variation checks.
+- **Reject narrowly:** simultaneous validity of the printed tilted action, torsion definition and universal Lemma 7.2 equivariance. The counterexample targets those equations together.
+- **Do not certify:** the printed action-to-equation passage, the full Shiab contraction, a physical ghost count, or a general impossibility theorem for GU.
+
+The highest-value independent checks are the compatibility of (6.13) with (7.3), the extra star and relative mass coefficient on p. 44, and any source convention that would change those readings. I examined the pinned A1/A3/A4 declarations by source, checked the PDF fingerprint and inspected rendered pp. 37, 39, 40, 43, 44 and 45 alongside the text and appendix. The manual calculations are not Lean results. No new build, axiom inspection, kernel replay, physical spectrum calculation or A5 was attempted.

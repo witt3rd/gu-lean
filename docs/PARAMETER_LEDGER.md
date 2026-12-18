@@ -7,9 +7,9 @@ Honest count of inputs vs. quantitative predictions in the April 2021 Geometric 
 ## 1. Structural Inputs & Unspecified Choices
 
 1. Base spacetime dimension $n = 4$ and Lorentzian signature $(1, 3)$ (or $(3, 1)$).
-2. Choice of DeWitt metric parameter $\lambda > 1/4$ on the metric fiber $\mathrm{Met}(X^4)$ to obtain signature $(6, 4)$ rather than $(7, 3)$.
+2. Choice of trace sign on the metric fibre (draft pp. 19, 22). The audit’s DeWitt parametrization $\lambda > 1/4$ implements a sign flip; it is not a separate measured parameter supplied by the draft.
 3. Choice of relative base and fiber signs on $Y^{14}$ giving $(7, 7)$ vs. $(9, 5)$.
-4. Choice of Shiab operator $\star_\varepsilon$ (not uniquely specified in the 2021 draft; subject of Audit A3).
+4. Choice of Shiab contraction: (9.3) gives a candidate; §8.2 and footnote 10 distinguish the unavailable earlier choice. Full variation remains [open](GU_ASSESSMENT.md#24-swerve-the-two-displayed-versions-of-the-action-need-reconciliation).
 5. Symmetry-breaking mechanism from $\mathrm{Spin}(7, 7)$ / $\mathrm{Spin}(6, 4)$ to $\mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ (not specified in the 2021 draft).
 6. Scale parameters: Newton's constant $G$, cosmological constant $\Lambda$, electroweak VEV $v$, and fermion Yukawa couplings (none derived numerically in the 2021 draft).
 

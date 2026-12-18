@@ -15,8 +15,8 @@
 | Stage | Deliverable | State |
 |---|---|---|
 | 1. [Source fidelity](GU_ASSESSMENT.md) | Trace the fermion claim from the draft to A2/A4. Separate assumed branching, real versus complex fields, independent 4D representations, masses and decoupling. Identify the first unprovided implication, if any. | First pass · awaiting independent review |
-| 2. Consistency | Compare A1 and A3/A4 with the draft’s actual metric, Shiab and Swerve. Distinguish an indefinite invariant form from physical ghosts and a finite-dimensional counterexample from a proof about the specified field operator. | Next · unassigned |
-| 3. Evidence matrix | For each central claim cite draft location, premises, exact Lean proposition or other evidence, comparator, empirical status, missing link and strongest counterreading. Include positive results. | Waiting |
+| 2. [Consistency](GU_ASSESSMENT.md#2-consistency-does-the-first-order-construction-work-as-written) | Compare A1 and A3/A4 with the draft’s actual metric, Shiab and Swerve. Distinguish an indefinite invariant form from physical ghosts and a finite-dimensional counterexample from a proof about the specified field operator. | First pass · awaiting independent review |
+| 3. Evidence matrix | For each central claim cite draft location, premises, exact Lean proposition or other evidence, comparator, empirical status, missing link and strongest counterreading. Include positive results. | Next · unassigned |
 | 4. Scientific merit | After consistency, evaluate explanation, independently fixed predictions, parsimony at equal scope, falsifiability and fertility. Assess the proposal separately from the utility of our formalization. | Waiting |
 | 5. Independent disposition | A different reviewer challenges the findings against the pinned sources. Record corrections, disagreements, omissions and what could change the judgment. | Waiting |
 

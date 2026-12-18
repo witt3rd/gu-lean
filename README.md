@@ -10,9 +10,9 @@
 
 ## Status & Scoreboards
 
-- **[Scientific assessment](docs/GU_ASSESSMENT.md)** — Stage 1: the draft’s two-plus-one fermion proposal versus the A2/A4 dimension checks. Independent review pending.
+- **[Scientific assessment](docs/GU_ASSESSMENT.md)** — Stages 1–2: the two-plus-one family proposal, tilted gauge action, Shiab contraction and Swerve variation. Independent review pending.
 
-- **[docs/GU_STATUS.md](docs/GU_STATUS.md)** — Single scoreboard: proved kinematic/algebraic theorems, obstructions (non-compact ghost signs, Nguyen–Polya Shiab critique, chirality/impostor accounting), conditional claims, and open Level-2 obligations.
+- **[docs/GU_STATUS.md](docs/GU_STATUS.md)** — Single scoreboard: algebraic results, scope corrections, conditional claims and open physical obligations.
 - **[docs/PARAMETER_LEDGER.md](docs/PARAMETER_LEDGER.md)** — Honest count of inputs vs. genuine predictions.
 - **[docs/METHODOLOGY.md](docs/METHODOLOGY.md)** — Frozen-test and epistemic-labeling protocol (`Proved`, `Kinematic`, `Hypothesis`, `Obstructed`, `Data gate`).
 
@@ -26,8 +26,8 @@ lake env nl-fast --olean GUCore
 
 ## Layout
 
-- `GUCore.lean`, `GUCore/ObserverseSignature.lean` — $Y^{14} = \mathrm{Met}(X^4)$ dimension, DeWitt $(6, 4)$ fiber signature, total $(7, 7)$ / $(9, 5)$ signature, and non-compact Killing-form ghost obstruction.
+- `GUCore.lean`, `GUCore/ObserverseSignature.lean` — $Y^{14} = \mathrm{Met}(X^4)$ dimension, DeWitt $(6, 4)$ fiber signature, total $(7, 7)$ / $(9, 5)$ signature, and noncompact generator counts, not physical ghost counts.
 - `GUCore/Spin77Branching.lean` — $\mathrm{Spin}(14)$ / $\mathrm{Spin}(7, 7)$ 64-dim Weyl spinor branching, component counts and hypercharge sums; physical chirality and family identification under review.
-- `GUCore/ShiabAudit.lean` — Audit A3: Lemma 7.2 augmented-torsion equivariance (positive), $Y^{14}$ degree mismatch, Nguyen–Polya anticommutator complexification obstruction, and variational self-adjointness obstruction.
-- `GUCore/SteelmanAudit.lean` — Audit A4: Steelman tests of Eq. (11.3) Rarita–Schwinger $832 = 192 + 576 + 64$ (positive) and `144` dimension check, real skew-projection of `{X, Y}`, and cubic Swerve `(1, 1/2, 1/6)` weights vs. `Sᵀ = S`.
+- `GUCore/ShiabAudit.lean` — Audit A3: augmented-torsion cancellation for a different sign from (6.13), form degrees and finite-dimensional matrix tests.
+- `GUCore/SteelmanAudit.lean` — Audit A4: Steelman tests of Eq. (11.3) Rarita–Schwinger $832 = 192 + 576 + 64$ (positive) and `144` dimension check, real skew-projection of the raw product, scalar polynomial expansion and matrix self-adjointness.
 - `docs/` — Scoreboard, parameter ledger, and methodology.
