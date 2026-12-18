@@ -1,8 +1,8 @@
 # Geometric Unity Scoreboard
 
-Single status page for the machine-checked Lean 4.36.0 audit of **Geometric Unity** (Weinstein, 2013 Oxford lecture; April 1, 2021 draft). Summarizes [`ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean), [`Spin77Branching.lean`](../GUCore/Spin77Branching.lean), [`ShiabAudit.lean`](../GUCore/ShiabAudit.lean), and [`SteelmanAudit.lean`](../GUCore/SteelmanAudit.lean).
+Single status page for the machine-checked Lean 4.37.0 audit of **Geometric Unity** (Weinstein, 2013 Oxford lecture; April 1, 2021 draft). Summarizes [`ObserverseSignature.lean`](../GUCore/ObserverseSignature.lean), [`Spin77Branching.lean`](../GUCore/Spin77Branching.lean), [`ShiabAudit.lean`](../GUCore/ShiabAudit.lean), and [`SteelmanAudit.lean`](../GUCore/SteelmanAudit.lean).
 
-**Last updated:** 2026-12-15. Initial Level-1 algebraic & signature audit (`GUCore`).
+**Last updated:** 2026-12-18. Initial Level-1 algebraic & signature audit (`GUCore`).
 
 ## Labels
 

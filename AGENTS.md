@@ -1,12 +1,12 @@
 # gu-lean
 
-Pre-committed, machine-checked Lean 4.36.0 audit of **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture & April 2021 draft), applying the same epistemic discipline, zero-`sorry` dual-kernel verification (`nl-fast`), and public falsification scoreboard methodology developed in `witt3rd/vortex`.
+Pre-committed, machine-checked Lean 4.37.0 audit of **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture & April 2021 draft), applying the same epistemic discipline, zero-`sorry` dual-kernel verification (`nl-fast`), and public falsification scoreboard methodology developed in `witt3rd/vortex`.
 
 ## Invariants
 
-- **Core-first, zero-Mathlib `GUCore`:** `GUCore` depends only on Core Lean 4.36.0 + `Std`. Any future Mathlib-backed differential-geometry / real-analytic modules live in a separate library (`GUAnalytic`).
+- **Core-first, zero-Mathlib `GUCore`:** `GUCore` depends only on Core Lean 4.37.0 + `Std`. Any future Mathlib-backed differential-geometry / real-analytic modules live in a separate library (`GUAnalytic`).
 - **Zero `sorry` / `axiom` / `unsafe`:** Never introduce `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, or `csimp`. Modeling hypotheses live in explicit `structure` interfaces paired with non-vacuity witnesses.
-- **Lean 4.36.0 `module` hygiene:** Put `module` on line 1, wrap exported APIs in `@[expose] public section ... end`, keep proofs private where appropriate, and keep modules focused (~150–300 lines).
+- **Lean 4.37.0 `module` hygiene:** Put `module` on line 1, wrap exported APIs in `@[expose] public section ... end`, keep proofs private where appropriate, and keep modules focused (~150–300 lines).
 - **No builds on `roger`:** `roger` has `/etc/vbm/no-build-host`. Run all `lake` and `nl-fast` commands on `mcfeely` (or `R2D2`).
 - **Scoreboard invariant:** Any change to `GUCore/` or `docs/` audit notes must update `docs/GU_STATUS.md` in the same commit.
 
@@ -22,7 +22,7 @@ ssh mcfeely 'cd ~/src/witt3rd/gu-lean && eval "$(mise env -s bash)" && lake env 
 
 ## Map
 
-- `GUCore.lean`, `GUCore/` — zero-Mathlib Lean 4.36.0 library:
+- `GUCore.lean`, `GUCore/` — zero-Mathlib Lean 4.37.0 library:
   - `GUCore/ObserverseSignature.lean` — Observerse $Y^{14} = \mathrm{Met}(X^4)$ dimension, DeWitt metric fiber signature $(6, 4)$ & total signature $(7, 7)$ / $(9, 5)$, non-compact Killing-form ghost obstruction for $\mathrm{Spin}(6, 4)$ / $\mathrm{Spin}(7, 7)$.
   - `GUCore/Spin77Branching.lean` — $\mathrm{Spin}(14)$ / $\mathrm{Spin}(7, 7)$ Weyl spinor dimension ($64$), $\mathrm{Spin}(10) \times \mathrm{Spin}(4)$ branching ($16_L \oplus \overline{16}_R$ + impostor sector), and exact anomaly/chirality accounting.
   - `GUCore/ShiabAudit.lean` — Audit A3: Lemma 7.2 augmented-torsion equivariance (positive), $Y^{14}$ exterior degree/dimension mismatch ($14 - 2 \neq 13$), Nguyen–Polya commutator/anticommutator complexification obstruction, and variational self-adjointness obstruction.

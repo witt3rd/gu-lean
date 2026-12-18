@@ -8,7 +8,7 @@ public import GUCore.ShiabAudit
 /-!
 # `GUCore.SteelmanAudit` — Audit A4: Steelman Tests of GU's Strongest Escape Hatches
 
-Pure Core Lean 4.36.0 (zero Mathlib, zero `sorry`, zero `Classical.choice`, `nl-fast` dual-kernel
+Pure Core Lean 4.37.0 (zero Mathlib, zero `sorry`, zero `Classical.choice`, `nl-fast` dual-kernel
 verifiable) formalization of Audit A4 for Geometric Unity (Weinstein, April 1, 2021 draft, §§8–11).
 Rather than testing strawmen, this module evaluates GU's three strongest algebraic escape hatches
 on their own terms:

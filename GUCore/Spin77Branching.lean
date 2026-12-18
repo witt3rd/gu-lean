@@ -5,7 +5,7 @@ module
 /-!
 # `GUCore.Spin77Branching` — `Spin(14)` / `Spin(7,7)` Weyl Spinor & Generation Accounting
 
-Pure Core Lean 4.36.0 (zero Mathlib, zero `sorry`, `nl-fast` dual-kernel verifiable) formalization
+Pure Core Lean 4.37.0 (zero Mathlib, zero `sorry`, `nl-fast` dual-kernel verifiable) formalization
 of Audit A2 for Geometric Unity (Weinstein, 2013 / April 2021 draft):
 
 1. **Dirac & Weyl spinor dimensions (`spin14_weyl_dim_eq_64`):**

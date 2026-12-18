@@ -7,7 +7,7 @@ public import GUCore.ObserverseSignature
 /-!
 # `GUCore.ShiabAudit` — Audit A3: Augmented Torsion, Shiab Operator & Variational Obstruction
 
-Pure Core Lean 4.36.0 (zero Mathlib, zero `sorry`, `nl-fast` dual-kernel verifiable) formalization
+Pure Core Lean 4.37.0 (zero Mathlib, zero `sorry`, `nl-fast` dual-kernel verifiable) formalization
 of Audit A3 for Geometric Unity (Weinstein, April 1, 2021 draft, §§7–9; Nguyen & Polya, 2021):
 
 1. **Augmented Torsion Equivariance — POSITIVE (`augmented_torsion_equivariant`):**

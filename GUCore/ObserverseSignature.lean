@@ -5,7 +5,7 @@ module
 /-!
 # `GUCore.ObserverseSignature` — Observerse $Y^{14}$ Dimension, Signature & Non-Compact Ghost Obstruction
 
-Pure Core Lean 4.36.0 (zero Mathlib, zero `sorry`, `nl-fast` dual-kernel verifiable) formalization
+Pure Core Lean 4.37.0 (zero Mathlib, zero `sorry`, `nl-fast` dual-kernel verifiable) formalization
 of Audit A1 for Geometric Unity (Weinstein, 2013 / April 2021 draft):
 
 1. **Observerse dimension (`observerse_dim_eq_14`):**

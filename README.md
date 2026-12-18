@@ -1,8 +1,8 @@
 # gu-lean
 
-Pre-committed, machine-checked **Lean 4.36.0** audit of **Geometric Unity** (Weinstein, [2013 Oxford lecture](https://geometricunity.org/2013-oxford-lecture/) & April 2021 draft).
+Pre-committed, machine-checked **Lean 4.37.0** audit of **Geometric Unity** (Weinstein, [2013 Oxford lecture](https://geometricunity.org/2013-oxford-lecture/) & April 2021 draft).
 
-`GUCore` is zero-Mathlib Core Lean 4.36.0 (`0 sorry`, `0 custom axioms`, dual-kernel verified with `nl-fast`).
+`GUCore` is zero-Mathlib Core Lean 4.37.0 (`0 sorry`, `0 custom axioms`, dual-kernel verified with `nl-fast`).
 
 ## Status & Scoreboards
 
@@ -13,7 +13,7 @@ Pre-committed, machine-checked **Lean 4.36.0** audit of **Geometric Unity** (Wei
 ## Build & Verify
 
 ```bash
-# Requires Lean 4.36.0 (see lean-toolchain / mise.toml)
+# Requires Lean 4.37.0 (see lean-toolchain / mise.toml)
 lake build GUCore
 lake env nl-fast --olean GUCore
 ```
