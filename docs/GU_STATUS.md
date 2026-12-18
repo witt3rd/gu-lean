@@ -10,6 +10,8 @@ Single status page for the machine-checked Lean 4.37.0 audit of **Geometric Unit
 
 **Migration baseline:** [contract and provenance layers](README.md). No verdict or scientific scope change. The pre-migration tree is `50bb3f5`; the source review remains pinned to `af61dae`.
 
+**Impact index:** [machine-readable relationships](../registry/provenance.json) · `python3 tools/provenance.py GU-001`. An edge requests review, not automatic invalidation. The narrative register controls the scope and attribution of each finding.
+
 ## Labels
 
 | Label | Meaning |

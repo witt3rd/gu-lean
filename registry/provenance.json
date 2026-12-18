@@ -1,0 +1,39 @@
+{
+  "baseline": "af61daecf5eb310a573be475a1e52dbb9fcce6b1",
+  "migration_parent": "50bb3f5f4548398da15b13c05be1ad441c45b161",
+  "sources": {
+    "Weinstein2021": {
+      "author": "Eric Weinstein",
+      "edition": "Geometric Unity: Author’s Working Draft, 2021-04-01",
+      "sha256": "3f28d742234a9841fc8e51ff172053200aa3eddf3ece38154a3328b9ebd186d4"
+    }
+  },
+  "claims": {
+    "TILT": ["Weinstein2021", "6.4, 6.9, 6.13"],
+    "STABILIZER": ["Weinstein2021", "6.6–6.7"],
+    "PROJECTION": ["Weinstein2021", "6.11–6.14"],
+    "TORSION": ["Weinstein2021", "7.3–7.4"],
+    "COVARIANCE": ["Weinstein2021", "6.20; 9.4–9.6"],
+    "ACTION": ["Weinstein2021", "9.4"],
+    "VARIATION": ["Weinstein2021", "9.5–9.8"],
+    "FAMILIES": ["Weinstein2021", "11.1–11.3; 12.9–12.10"],
+    "SIGNS": ["Weinstein2021", "3.19, 3.34"],
+    "SHIAB": ["Weinstein2021", "8.1, 9.3, 12.27"]
+  },
+  "findings": {
+    "GU-001": {"claims": ["TILT", "TORSION"], "classification": "conclusion-refuted", "evidence": "manual counterexample to printed signs only", "review": "pending"},
+    "GU-002": {"claims": ["ACTION"], "classification": "argument-failure", "evidence": "manual form degree check", "review": "pending"},
+    "GU-003": {"claims": ["ACTION"], "classification": "argument-failure", "evidence": "manual coefficient comparison", "review": "pending"},
+    "GU-001-R1": {"claims": ["TILT", "TORSION"], "parent": "GU-001", "branch": "GU001R1", "classification": "reconstruction-failure", "evidence": "gu-lean plus rule only; not an adopted repair", "review": "pending"},
+    "AUD-001": {"claims": ["FAMILIES"], "classification": "reconstruction-failure", "evidence": "A2/A4 scope review", "review": "pending"},
+    "AUD-002": {"claims": ["SIGNS", "SHIAB", "VARIATION"], "classification": "reconstruction-failure", "evidence": "A1/A3/A4 scope review", "review": "pending"}
+  },
+  "dependencies": [
+    ["TILT", "TORSION", "logical", "equivariance uses the tilted transformation"],
+    ["TORSION", "COVARIANCE", "logical", "check the transformation used in the covariance argument"],
+    ["ACTION", "VARIATION", "logical", "variation relies on degree and normalization of the action"],
+    ["SHIAB", "ACTION", "definition", "the action uses the contraction"],
+    ["GU-001-R1", "STABILIZER", "logical", "plus rule changes the stabilizer cancellation"],
+    ["GU-001-R1", "PROJECTION", "logical", "plus rule changes the projection cancellation"]
+  ]
+}
