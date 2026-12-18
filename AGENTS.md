@@ -2,6 +2,10 @@
 
 Pre-committed, machine-checked Lean 4.37.0 audit of **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture & April 2021 draft), applying the same epistemic discipline, zero-`sorry` dual-kernel verification (`nl-fast`), and public falsification scoreboard methodology developed in `witt3rd/vortex`.
 
+## Research scope
+
+Start with `docs/RESEARCH_AGENDA.md`. This is an evidence review, not a construction effort. No new physics, repairs or A5 work without Donald’s decision. Read `docs/METHODOLOGY.md` before scoring. Keep the primary text, commentary, Lean propositions and physical conclusions separate. Historical descriptions below are module topics, not verdicts.
+
 ## Invariants
 
 - **Core-first, zero-Mathlib `GUCore`:** `GUCore` depends only on Core Lean 4.37.0 + `Std`. Any future Mathlib-backed differential-geometry / real-analytic modules live in a separate library (`GUAnalytic`).

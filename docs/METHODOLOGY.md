@@ -2,6 +2,10 @@
 
 This repository applies the pre-committed falsification and Lean 4 verification protocol developed in `witt3rd/vortex` to **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture and April 2021 draft).
 
+## Retrospective review
+
+Follow the [agenda](RESEARCH_AGENDA.md). The baseline A1–A4 results were visible before this review. Do not present it as blind or call a historical test pre-committed without an identifiable earlier freeze. For each claim compare the actual draft statement with the exact theorem signature: distinguish what is defined, assumed, calculated and inferred. Report missing evidence as open, not as a refutation. Cite verification commands and toolchain evidence separately from a source-level reading. Retain the original record in Git and request independent review before final disposition.
+
 ## Core Principles
 
 1. **Freeze tests before scoring.** Every candidate mechanism, operator definition, or branching claim is evaluated against explicit, pre-stated mathematical and physical gates (existence, gauge equivariance, unitarity / absence of ghosts, chirality, and precision data).
