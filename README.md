@@ -1,5 +1,7 @@
 # gu-lean
 
+**First principle:** Audit the correspondence between the original claim and the theorem as rigorously as the proof. Put the source passage beside the Lean declaration. What did the author say, what did we assume, what did we actually prove? Hold objections to the same standard. A failed argument alone does not refute its conclusion. See [ETHOS.md](ETHOS.md).
+
 [**Start with the bounded research agenda**](docs/RESEARCH_AGENDA.md). We are evaluating both the proposal and the scope of our existing proofs. Dimension checks alone do not establish a physical spectrum.
 
 **Lean 4.37.0** audit of **Geometric Unity** (Weinstein, [2013 Oxford lecture](https://geometricunity.org/2013-oxford-lecture/) & April 2021 draft).

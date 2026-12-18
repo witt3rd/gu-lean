@@ -2,6 +2,21 @@
 
 This repository applies the pre-committed falsification and Lean 4 verification protocol developed in `witt3rd/vortex` to **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture and April 2021 draft).
 
+## Source-to-theorem correspondence (`ETHOS.md` / `witt3rd/vbm @ ebf98406`)
+
+Before proving a claim or an objection — and in every independent audit — place the primary source passage beside the exact Lean declaration using the four-column correspondence table:
+
+| Source passage and locator | Lean declaration with binders and hypotheses | Added assumptions or changed scope | What follows, what remains open |
+| --- | --- | --- | --- |
+
+Compare domains, definitions, quantifiers, direction of implication, and exceptions. If the source is unavailable or ambiguous, say so explicitly. Classify every negative finding into one of three distinct categories:
+
+- **Reconstruction failure:** Our mathematical translation is inadequate (narrowed scope, missing structure, or mismatched domain).
+- **Argument failure:** The proposed reasoning does not establish the conclusion (unjustified step, sign/domain error, or gap).
+- **Conclusion refuted:** The original conclusion is demonstrably false under its stated assumptions (counterexample satisfying the original premises, or proof of the original claim's negation).
+
+The first two do not imply the third.
+
 ## Retrospective review
 
 Follow the [agenda](RESEARCH_AGENDA.md). The baseline A1–A4 results were visible before this review. Do not present it as blind or call a historical test pre-committed without an identifiable earlier freeze. For each claim compare the actual draft statement with the exact theorem signature: distinguish what is defined, assumed, calculated and inferred. Report missing evidence as open, not as a refutation. Cite verification commands and toolchain evidence separately from a source-level reading. Retain the original record in Git and request independent review before final disposition.

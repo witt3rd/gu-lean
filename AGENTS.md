@@ -1,8 +1,8 @@
 # gu-lean
 
-**First principle: Audit the correspondence between the physical claim and the mathematical theorem as rigorously as you audit the proof.**
+**First principle: Audit the correspondence between the physical claim and the mathematical theorem as rigorously as you audit the proof.** See [`ETHOS.md`](ETHOS.md).
 
-Before marking a claim **Proved**, cite the source passage and compare it with the Lean declaration’s actual hypotheses and conclusion. State what was assumed, what was proved and what remains open. A dimension count alone proves neither a representation decomposition nor a physical particle spectrum. Apply the same standard to objections as to the theory.
+Before marking a claim **Proved**, cite the source passage and compare it with the Lean declaration’s actual hypotheses and conclusion. State what was assumed, what was proved and what remains open. A dimension count alone proves neither a representation decomposition nor a physical particle spectrum. Apply the same standard to objections as to the theory, and explicitly distinguish **Reconstruction failure**, **Argument failure**, and **Conclusion refuted**.
 
 Lean 4.37.0 audit of **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture and April 2021 draft).
 
@@ -35,6 +35,8 @@ ssh mcfeely 'cd ~/src/witt3rd/gu-lean && eval "$(mise env -s bash)" && lake env 
   - `GUCore/Spin77Branching.lean` — $\mathrm{Spin}(14)$ / $\mathrm{Spin}(7, 7)$ Weyl spinor dimension ($64$), $\mathrm{Spin}(10) \times \mathrm{Spin}(4)$ branching ($16_L \oplus \overline{16}_R$ + impostor sector), and exact anomaly/chirality accounting.
   - `GUCore/ShiabAudit.lean` — Audit A3: Lemma 7.2 augmented-torsion equivariance (positive), $Y^{14}$ exterior degree/dimension mismatch ($14 - 2 \neq 13$), Nguyen–Polya commutator/anticommutator complexification obstruction, and variational self-adjointness obstruction.
   - `GUCore/SteelmanAudit.lean` — Audit A4: Steelman tests of GU's strongest escape hatches — Eq. (11.3) Rarita–Schwinger direct-sum identity ($832 = 192 + 576 + 64$) vs. `144` exotic/vector-like accounting, real `skewPart` projection killing `{X, Y}`, and cubic Swerve `(1, 1/2, 1/6)` weights vs. `Sᵀ = S` necessity.
-- `docs/GU_STATUS.md` — single public scoreboard (Proved, Falsified / Obstructed, Conditional, Open Level-2 obligations).
+- `ETHOS.md` — first principle for formal work (`witt3rd/vbm @ ebf98406`): source-to-theorem correspondence and the three failure classes (`Reconstruction failure`, `Argument failure`, `Conclusion refuted`).
+- `.agents/skills/lean4-vbm/SKILL.md`, `.agents/skills/lean4-spec-auditor/SKILL.md` — author and independent auditor skills requiring side-by-side source-to-theorem correspondence.
+- `docs/GU_STATUS.md` — single public scoreboard (Proved, Falsified / Obstructed, Conditional, Open Level-2 obligations) and side-by-side correspondence table.
 - `docs/PARAMETER_LEDGER.md` — inputs vs. genuine predictions ledger.
 - `docs/METHODOLOGY.md` — pre-committed falsification & epistemic-label protocol.
