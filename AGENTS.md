@@ -6,6 +6,8 @@ Before marking a claim **Proved**, cite the source passage and compare it with t
 
 Lean 4.37.0 audit of **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture and April 2021 draft).
 
+**Never silently repair a source or an objection.** Read `docs/METHODOLOGY.md` § Corrections and publication. Log discrepancies, alternative readings and our own mistakes in `docs/CORRESPONDENCE_REGISTER.md`; trace affected claims and preserve the original. Every public statement, including social posts, must distinguish the author’s version from our contribution and state the review status.
+
 ## Research scope
 
 Start with `docs/RESEARCH_AGENDA.md`. This is an evidence review, not a construction effort. No new physics, repairs or A5 work without Donald’s decision. Read `docs/METHODOLOGY.md` before scoring. Keep the primary text, commentary, Lean propositions and physical conclusions separate. Historical descriptions below are module topics, not verdicts.

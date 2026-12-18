@@ -6,6 +6,8 @@ Single status page for the machine-checked Lean 4.37.0 audit of **Geometric Unit
 
 **Retrospective review scope.** See the [bounded agenda](RESEARCH_AGENDA.md) and the [original scoreboard](https://github.com/witt3rd/gu-lean/blob/af61dae/docs/GU_STATUS.md). The scope corrections below concern what the written propositions say. They do not change Lean, certify a fresh kernel run or resolve the physics. [Stage 2: first-order consistency](GU_ASSESSMENT.md#2-consistency-does-the-first-order-construction-work-as-written) provides the detailed four-column comparisons for A1, A3 and A4. **First pass, independent review pending.** The printed action (6.13) refutes Lemma 7.2 as written, not every reformulation. The two displays in (9.4) need reconciliation. The real projection and ghost counts do not refute GU.
 
+**Provenance and impact:** [GU-001–003, GU-001-R1 and AUD-001–002](CORRESPONDENCE_REGISTER.md) distinguish printed-source findings, the existing plus-sign reconstruction and corrections to our audit. The reconstruction does not preserve the original stabilizer and projection as written. No repair adopted; downstream claims are not refuted merely by dependency.
+
 ## Labels
 
 | Label | Meaning |
