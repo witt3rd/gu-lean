@@ -8,6 +8,8 @@ Single status page for the machine-checked Lean 4.37.0 audit of **Geometric Unit
 
 **Provenance and impact:** [GU-001–003, GU-001-R1 and AUD-001–002](CORRESPONDENCE_REGISTER.md) distinguish printed-source findings, the existing plus-sign reconstruction and corrections to our audit. The reconstruction does not preserve the original stabilizer and projection as written. No repair adopted; downstream claims are not refuted merely by dependency.
 
+**Migration baseline:** [contract and provenance layers](README.md). No verdict or scientific scope change. The pre-migration tree is `50bb3f5`; the source review remains pinned to `af61dae`.
+
 ## Labels
 
 | Label | Meaning |

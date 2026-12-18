@@ -8,6 +8,8 @@ Lean 4.37.0 audit of **Geometric Unity** (Eric Weinstein, 2013 Oxford lecture an
 
 **Never silently repair a source or an objection.** Read `docs/METHODOLOGY.md` § Corrections and publication. Log discrepancies, alternative readings and our own mistakes in `docs/CORRESPONDENCE_REGISTER.md`; trace affected claims and preserve the original. Every public statement, including social posts, must distinguish the author’s version from our contribution and state the review status.
 
+**Procedure:** load `.agents/skills/gu-research/SKILL.md` for research work and `.agents/skills/gu-correspondence/SKILL.md` for source claims, variants and corrections. See `docs/README.md` for the layer contract. Never import a legacy facade from a layered module.
+
 ## Research scope
 
 Start with `docs/RESEARCH_AGENDA.md`. This is an evidence review, not a construction effort. No new physics, repairs or A5 work without Donald’s decision. Read `docs/METHODOLOGY.md` before scoring. Keep the primary text, commentary, Lean propositions and physical conclusions separate. Historical descriptions below are module topics, not verdicts.
