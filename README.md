@@ -8,6 +8,8 @@
 
 ## Status & Scoreboards
 
+- **[Scientific assessment](docs/GU_ASSESSMENT.md)** — Stage 1: the draft’s two-plus-one fermion proposal versus the A2/A4 dimension checks. Independent review pending.
+
 - **[docs/GU_STATUS.md](docs/GU_STATUS.md)** — Single scoreboard: proved kinematic/algebraic theorems, obstructions (non-compact ghost signs, Nguyen–Polya Shiab critique, chirality/impostor accounting), conditional claims, and open Level-2 obligations.
 - **[docs/PARAMETER_LEDGER.md](docs/PARAMETER_LEDGER.md)** — Honest count of inputs vs. genuine predictions.
 - **[docs/METHODOLOGY.md](docs/METHODOLOGY.md)** — Frozen-test and epistemic-labeling protocol (`Proved`, `Kinematic`, `Hypothesis`, `Obstructed`, `Data gate`).
