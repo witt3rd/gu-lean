@@ -10,6 +10,8 @@
 
 **Prior knowledge, not a blind finding:** the existing A2 and A4 statements contain numerical dimension equalities. In the compact internal notation, a right-handed field in the conjugate representation becomes a left-handed field in the original representation under charge conjugation. Equal numbers of left and right components therefore do not, alone, establish a vector-like spectrum. Reality conditions may further identify components. No positive or negative GU verdict follows from this observation alone.
 
+[Proposed review design](REVIEW_DESIGN.md) — Stage 3 pilot, five scientific criteria and optional later expansion to a paper census and recorded claims.
+
 ## Bounded review, in order
 
 | Stage | Deliverable | State |
