@@ -40,6 +40,8 @@ The printed equations remain the baseline. IDs are permanent and denote findings
 - **Our claim:** the [baseline scoreboard](https://github.com/witt3rd/gu-lean/blob/af61dae/docs/GU_STATUS.md) treated equal dimensions as proof of vector-like content and the 144 count as excluding the apparent third family. **Reconstruction failure.** [Stage 1](GU_ASSESSMENT.md#16-audit-of-the-audit) limits the result to counts. The draft’s p. 53 labels versus (12.22) remain an interpretation question, not a declared author error.
 - **Impact:** withdraw the physical exclusion from A2/A4 and the ledger. Retain arithmetic. Neither presence nor absence of the claimed light families follows. See revisions `c804431` and `d08af35`.
 
+- **FAMILIES pilot clarification:** rendered p. 61 has y in (12.13–14), x in (12.16) and y in (12.17). Stage 1 §1.5 suppresses the arguments and takes exact zero rather than the printed approximate limit. The [pilot](audits/FAMILIES/MATRIX.md) uses (12.13–14) at fixed background only. A dummy-variable change and an intended restriction to X are distinct readings; no pullback of the differential operator or error bound follows from that substitution. Interpretation pending, not an author correction.
+
 ### AUD-002 — Ghost counts, real projection and variation
 
 - **Our claims:** noncompact generator counts as propagating ghost counts; raw real skew projection as a test of the draft’s $i$-weighted product; matrix and scalar checks as a verdict on the full field variation. **Reconstruction failures.** [Stage 2](GU_ASSESSMENT.md#22-observerse-signature-choices-are-not-a-particle-census) narrows each inference.

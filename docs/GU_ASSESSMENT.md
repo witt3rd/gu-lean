@@ -169,3 +169,7 @@ For clarity, if the quadratic contribution is $B(T,T)/2$, its variation is $[B(\
 - **Do not certify:** the printed action-to-equation passage, the full Shiab contraction, a physical ghost count, or a general impossibility theorem for GU.
 
 The highest-value independent checks are the compatibility of (6.13) with (7.3), the extra star and relative mass coefficient on p. 44, and any source convention that would change those readings. I examined the pinned A1/A3/A4 declarations by source, checked the PDF fingerprint and inspected rendered pp. 37, 39, 40, 43, 44 and 45 alongside the text and appendix. The manual calculations are not Lean results. No new build, axiom inspection, kernel replay, physical spectrum calculation or A5 was attempted.
+
+## 3. Evidence matrix
+
+[**FAMILIES · 2+1 pilot**](audits/FAMILIES/MATRIX.md) — The draft motivates recurring spinor representations. Removing a mixing term does not establish which independent states carry visible weak charge. Our proposed Z-width comparison illustrates the missing step: it constrains invisible decay channels, not how many distinct geometric origins they have. No GU rate was derived. This retrospective pilot awaits independent challenge; it does not score the whole proposal.
