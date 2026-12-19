@@ -13,7 +13,7 @@ The printed equations remain the baseline. IDs are permanent and denote findings
 - **Source:** pp. 36–40, (6.4), (6.6)–(6.14), (6.20), (6.22), (7.3)–(7.4). [Evidence and witness](GU_ASSESSMENT.md#21-highest-priority-lemma-72-fails-under-the-printed-action).
 - **Finding:** **Conclusion refuted under the printed pair of definitions**, first-pass hand deduction. For $b=h^{-1}d_0h$, the stated minus action and torsion give $T'=h^{-1}Th-2b$. A nonconstant central phase gives a counterexample. The sign changes within the displayed proof. Whether this reflects a typo, incompatible conventions or another intention is unknown.
 - **Direct impact:** the written equivariance argument for the two connections (6.20) and Lemma 7.2 cannot both use the specified action as claimed. **At risk:** any later covariance or redundancy argument using that transformation for $T$, including the justification of (9.4)–(9.6). This does not by itself decide the variation at fixed gauge variables or disprove the field equations.
-- **Independent of this finding:** the spinor dimension arithmetic and form-degree check. **Alternative:** GU-001-R1 below. No correction adopted.
+- **Independent of this finding:** the spinor dimension arithmetic and form-degree check. **Alternative:** GU-001-R1 below. No correction adopted. The [Stage 3 comparison](GU_ASSESSMENT.md#31-first-order-construction--remaining-indexed-claims) records the projection residual for the plus variant alongside the torsion residual for the printed rule. This is a hand check, not a new Lean result.
 
 ### GU-002 — Degree of the expanded action
 
