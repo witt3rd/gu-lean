@@ -16,7 +16,9 @@
     "COVARIANCE": ["Weinstein2021", "6.20; 9.4–9.6"],
     "ACTION": ["Weinstein2021", "9.4"],
     "VARIATION": ["Weinstein2021", "9.5–9.8"],
-    "FAMILIES": ["Weinstein2021", "11.1–11.3; 12.9–12.10"],
+    "FAMILIES": ["Weinstein2021", "11.1–11.4; 12.9–12.10; p. 67"],
+    "BOSONICSPLIT": ["Weinstein2021", "11.7–11.8"],
+    "BOSONICSLOTS": ["Weinstein2021", "11.9–11.10"],
     "SIGNS": ["Weinstein2021", "3.19, 3.34"],
     "SHIAB": ["Weinstein2021", "8.1, 9.3, 12.27"]
   },
@@ -24,11 +26,13 @@
     "GU-001": {"claims": ["TILT", "TORSION"], "classification": "conclusion-refuted", "evidence": "manual counterexample to printed signs only", "review": "pending"},
     "GU-002": {"claims": ["ACTION"], "classification": "argument-failure", "evidence": "manual form degree check", "review": "pending"},
     "GU-003": {"claims": ["ACTION"], "classification": "argument-failure", "evidence": "manual coefficient comparison", "review": "pending"},
+    "GU-004": {"claims": ["BOSONICSPLIT"], "classification": "conclusion-refuted", "evidence": "manual rank mismatch for literal full direct sum in (11.8) only", "review": "pending"},
     "GU-001-R1": {"claims": ["TILT", "TORSION"], "parent": "GU-001", "branch": "GU001R1", "classification": "reconstruction-failure", "evidence": "gu-lean plus rule only; not an adopted repair", "review": "pending"},
     "AUD-001": {"claims": ["FAMILIES"], "classification": "reconstruction-failure", "evidence": "A2/A4 scope review", "review": "pending"},
     "AUD-002": {"claims": ["SIGNS", "SHIAB", "VARIATION"], "classification": "reconstruction-failure", "evidence": "A1/A3/A4 scope review", "review": "pending"}
   },
   "dependencies": [
+    ["BOSONICSPLIT", "BOSONICSLOTS", "definition", "(11.9) reuses the double sum of (11.7), not the duplicated scalar in (11.8)"],
     ["TILT", "TORSION", "logical", "equivariance uses the tilted transformation"],
     ["TORSION", "COVARIANCE", "logical", "check the transformation used in the covariance argument"],
     ["ACTION", "VARIATION", "logical", "variation relies on degree and normalization of the action"],

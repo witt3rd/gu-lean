@@ -27,6 +27,12 @@ The printed equations remain the baseline. IDs are permanent and denote findings
 - **Finding:** **Argument failure under a common pairing normalization**, first-pass hand check. The compact mass term uses $\kappa_1/2$, the expansion $\kappa_1$. For a symmetric pairing at fixed metric the variations differ by a factor of two when the term is nonzero. A separately specified normalization could change this assessment.
 - **Direct impact:** the coefficient in (9.7)–(9.8) cannot be inferred interchangeably from both versions. **At risk:** subsequent quantitative uses of that coefficient. **Unaffected:** GU-002 is a separate degree question. Neither finding fixes the other. No preferred coefficient adopted.
 
+### GU-004 — Scalar multiplicity in the bosonic split
+
+- **Source:** April draft p. 54, rendered (11.7)–(11.9). In (11.7) both indices start at zero. In (11.8) two full exterior algebras appear in direct sum, followed by mixed terms with both indices positive.
+- **Manual check, pending independent review:** over the same field, the ranks are 2⁴·2¹⁰ = 16384 versus 2⁴ + 2¹⁰ + (2⁴−1)(2¹⁰−1) = 16385. The scalar occurs twice on the right. **Conclusion refuted narrowly** for a literal direct sum of full exterior algebras. If the notation means a sum sharing the scalar, or one pure term omits degree zero, the count changes. Neither interpretation is silently substituted or attributed to the author.
+- **Impact:** (11.9) uses the original double sum starting at zero. The extra scalar in (11.8) does not by itself invalidate (11.9), the particular positive-degree slots in (11.10), or the fermion counts. Check any multiplicity inferred specifically from (11.8). Incidental Stage 4 finding, AI-assisted, not a Lean result.
+
 ## Reviewer reconstructions and corrections to our own record
 
 ### GU-001-R1 — Plus-sign rule already encoded in A3
@@ -41,6 +47,8 @@ The printed equations remain the baseline. IDs are permanent and denote findings
 - **Impact:** withdraw the physical exclusion from A2/A4 and the ledger. Retain arithmetic. Neither presence nor absence of the claimed light families follows. See revisions `c804431` and `d08af35`.
 
 - **FAMILIES pilot clarification:** rendered p. 61 has y in (12.13–14), x in (12.16) and y in (12.17). Stage 1 §1.5 suppresses the arguments and takes exact zero rather than the printed approximate limit. The [pilot](audits/FAMILIES/MATRIX.md) uses (12.13–14) at fixed background only. A dummy-variable change and an intended restriction to X are distinct readings; no pullback of the differential operator or error bound follows from that substitution. Interpretation pending, not an author correction.
+
+- **Stage 4 ledger clarification:** the earlier headline “Quantitative predictions derived to date: 0” could obscure the algebraic predictions explicitly claimed on pp. 52–53 and 67. Preserve the numerical scope (rates, masses and couplings verified by this audit); distinguish the tabulated charges from a derived observable spectrum. No change to A2/A4.
 
 ### AUD-002 — Ghost counts, real projection and variation
 

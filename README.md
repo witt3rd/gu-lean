@@ -12,7 +12,7 @@
 
 - **[Discrepancies and downstream impact](docs/CORRESPONDENCE_REGISTER.md)** — our review findings, not author-issued errata. The printed draft, reviewer reconstructions and corrections to our own audit are tracked separately. Independent review pending.
 
-- **[Scientific assessment](docs/GU_ASSESSMENT.md)** — Stages 1–2: the two-plus-one family proposal, tilted gauge action, Shiab contraction and Swerve variation. Independent review pending.
+- **[Scientific assessment](docs/GU_ASSESSMENT.md)** — Stages 1–4: source fidelity, consistency, evidence matrix and [scientific merit](docs/GU_ASSESSMENT.md#4-scientific-merit). Independent review pending.
 
 - **[docs/GU_STATUS.md](docs/GU_STATUS.md)** — Single scoreboard: algebraic results, scope corrections, conditional claims and open physical obligations.
 - **[docs/PARAMETER_LEDGER.md](docs/PARAMETER_LEDGER.md)** — Honest count of inputs vs. genuine predictions.

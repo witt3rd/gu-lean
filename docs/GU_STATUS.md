@@ -4,6 +4,8 @@ Single status page for the machine-checked Lean 4.37.0 audit of **Geometric Unit
 
 **2026-12-18 · [Stage 1: fermion source fidelity](GU_ASSESSMENT.md)** — First pass, pending independent review. **Kinematic:** the Clifford contraction admits a second spinor-shaped summand after restriction (mathematical argument, not proved by A4’s counts). **Open:** Eq. (12.22) labels that term, not the 144 factor, as the apparent third family. Its relation to the p. 53 labels remains unclear. The toy limit removes mass mixing, not demonstrably the extra observable currents. Neither three light families nor their impossibility follows.
 
+**Stage 4 · [Scientific merit](GU_ASSESSMENT.md#4-scientific-merit)** — first pass, independent review pending. Specific algebraic predictions are stated; no independently fixed mass, coupling or rate was verified. Parsimony at equal scope and independent fertility remain unresolved. [GU-004](CORRESPONDENCE_REGISTER.md#gu-004--scalar-multiplicity-in-the-bosonic-split) records an extra scalar in the literal direct sum (11.8), a manual check only. No new Lean verdict.
+
 **Stage 3 · [Indexed evidence matrix](GU_ASSESSMENT.md#3-evidence-matrix)** — ten topics reviewed provisionally. Neither sign alone preserves both printed projection invariance and torsion equivariance in general. The separate detector example is not a GU simulation.
 
 **[FAMILIES pilot](audits/FAMILIES/MATRIX.md)** — geometric recurrence supported conditionally; selective weak visibility and a Z-width prediction remain open. The experimental probe is ours, not a prediction attributed to Weinstein. Independent review pending; no new Lean verdict.

@@ -194,4 +194,46 @@ First pass against `6b8a2cc`, AI-assisted, independent review pending. IDs follo
 
 **Joint result.** Holding all other definitions fixed, no choice between these two signs preserves both the displayed projection and torsion equivariance for arbitrary h. This comparison narrows which derivations can be combined; it does not rule out different definitions. The A1 counts and Shiab degree checks survive independently. The action discrepancies require review even if the sign issue is resolved.
 
-**Scientific limits.** Recovery of the Einstein equations and a physical spectrum remain unestablished here, so there is no matched explanatory scope for a parsimony ranking and no derived numerical observable for simulation. The sign witness tests an exact identity, not an experimental prediction. The audit produced a reusable detector example, not evidence of GU's scientific fertility. This covers the ten indexed topics including FAMILIES, not every draft claim. Stage 4 and independent review remain outstanding.
+**Scientific limits.** Recovery of the Einstein equations and a physical spectrum remain unestablished here, so there is no matched explanatory scope for a parsimony ranking and no derived numerical observable for simulation. The sign witness tests an exact identity, not an experimental prediction. The audit produced a reusable detector example, not evidence of GU's scientific fertility. This covers the ten indexed topics including FAMILIES, not every draft claim. The Stage 4 appraisal below uses that bounded sample.
+
+## 4. Scientific merit
+
+**Provisional judgment: GU supplies a geometric account of why similar representation spaces recur. The reviewed evidence does not establish that this account explains the observed spectrum better than the Standard Model, recovers gravitational dynamics, or predicts a measurable departure from either theory.** The draft does make specific claims about new quantum numbers. Calling those claims nonexistent would be as misleading as treating them as a verified particle spectrum.
+
+This is a retrospective assessment of the April 2021 draft against `b6ec2de`, not a score for every version of GU. The [five criteria](REVIEW_DESIGN.md) answer different questions. A failure in a proposed derivation does not erase an independent result, and a useful idea cannot compensate for a failed identity.
+
+### Explanation — what becomes less arbitrary?
+
+Take the observed repetition of weak-charge assignments as the target. A Standard Model description can repeat the family representations without explaining why there are three. GU offers a different organizing idea: an ordinary field, the trace of a one-form field, and a component of its trace-free remainder (§§11.1–2, 12.10). The [partial-lift argument](#12-the-positive-result-two-places-for-a-spinor-inside-one-vector-spinor) explains how a spinor can occur again in the kernel. It is our conditional reconstruction, not a theorem counting particles.
+
+The strongest reading of p. 52 deserves attention: following (11.6) Weinstein proposes approximate separation of the **full** operator when relevant vacuum expectation values are small, not merely the toy example of §12.9. This names a regime but does not show which states carry the observed currents there. Even granting separation, a detector need not ignore the other sector. A common reduction, reality condition, mass spectrum and current calculation would change this judgment. For gravity the analogous missing step is the derivation of the claimed contraction and field equation, not the presence of tensor slots with gravitational labels (§§2.3–4).
+
+### Prediction — what is fixed before observing it?
+
+On p. 67, under “Experiment and The Scientific Method,” Weinstein explicitly offers “algebraic predictions” of internal quantum numbers and distinguishes them from energy scales still to be worked out. Separate three claims:
+
+| Draft commitment | What a check can settle | Current assessment |
+|---|---|---|
+| Ordinary six entries, §11.3 p. 52 | Reproduction of known charge patterns after reduction | A2 checks a supplied list, not independent discovery or a derivation of that reduction. |
+| Spin-3/2 cousin with reversed weak assignments, p. 52; additional multiplets, p. 53 | The proposed reduction could force or exclude specific representations. For example, row 15 lists a colour singlet weak triplet with charges +2, +1, 0. | Specific conditional content. Applying Q = T₃ + n/6 to the displayed n = 6 triplet reproduces those charges. This checks the reading of one row, not its necessity, novelty, mass or existence as a physical state. |
+| Different third-family behavior beyond low energy, pp. 51–52, 62–63 | A specified interaction could yield a discriminating relation, threshold or rate | No such observable was derived here. Our [Z-width comparison](audits/FAMILIES/MATRIX.md) is a historical constraint, not Weinstein's forecast. |
+
+A discrete selection rule can be predictive without a mass scale. The missing evidence is that a fixed GU version **requires** a distinguishable physical outcome, rather than allowing a representation. No numerical rate, mass or coupling passed the [ledger](PARAMETER_LEDGER.md) test. No simulation was run: choosing masses and interactions ourselves would test our choices.
+
+### Parsimony — compare the same outputs
+
+For the same low-energy matter content, count more than parent fields. GU uses a tangent/normal split, compact reduction and complex structure (§11.4, p. 53), and needs a selection of light states. The comparator takes repeated representations and fitted flavor parameters as inputs. Do not count a choice as free if GU derives it, or as a saving if its replacement is unspecified. Even granting the geometric reductions for free leaves the selection problem. Likewise (12.21) links three roles but supplies no verified parameter relation eliminating a fit. **No defensible ranking at equal coverage.** Comparing the entire GU program to the Standard Model alone would also omit gravity on one side.
+
+### Falsifiability — which failure would count?
+
+Weinstein distinguishes an idea from particular implementations (pp. 66–67). We agree that a failed implementation need not defeat the wider idea. The same distinction limits positive evidence: a success for one implementation transfers only to versions that retain what produced it. The printed equivariance identity has a counterexample (§2.1). A separate rank check flags [GU-004](CORRESPONDENCE_REGISTER.md#gu-004--scalar-multiplicity-in-the-bosonic-split). Neither is an experimental exclusion. Conversely, a null search below a finite energy cannot by itself exclude an unbounded mass or an unspecified production coupling. A future version could be tested if it fixes a channel, accessible regime and lower rate bound above an experimental upper limit under the same assumptions. A scale-independent forbidden pattern would also suffice if the relevant states could be identified independently. **Locally testable mathematics; no decisive empirical exclusion established for the reviewed proposal.**
+
+### Fertility — what has the idea generated?
+
+The 2+1 assignment raises a concrete question: do distinct higher-dimensional origins force different current relations after reduction? This is a direction for inquiry, not evidence that such a relation exists. No priority or independent follow-on study was conducted, so broader fertility is **unassessed**, not zero. The formal audit produced reusable distinctions between counts and representations, between two sign conventions and between independent evolution and detector visibility. These are benefits of the review, not confirmations of GU or proof that our method improves review outcomes.
+
+### Review boundary and Stage 5 handoff
+
+AI-assisted first pass. Rechecked the pinned digest, rendered pp. 51–53 and the top of p. 54, and read the methodological discussion on pp. 66–67 in the text extraction. Other findings rely on Stages 1–3. No new Lean run, external literature census, recorded claims or empirical study. The additional p. 54 check was incidental, not pre-registered.
+
+A **different reviewer** should pin the commit introducing this section and independently (1) test the p. 52 full-operator reading against the weak-current objection, (2) identify any forced observable or parameter relation omitted here, (3) check GU-001–004 and the strongest alternative notation against the rendered draft, and (4) challenge whether the comparators cover the same phenomena. Record disagreements and what changes each judgment before disposition. No independent sign-off is claimed.
